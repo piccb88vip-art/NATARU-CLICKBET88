@@ -19,13 +19,15 @@
             --cb-red-bright: #ff2a3c;
             --cb-gold: #f5c242;
             --cb-gold-bright: #ffe680;
-            --cb-cyan: #38bdf8;
+            --cb-emerald: #10b981;
         }
 
         body {
             font-family: 'Poppins', sans-serif;
             background:
-                linear-gradient(180deg, rgba(4, 11, 29, 0.74) 0%, rgba(2, 6, 17, 0.88) 100%),
+                radial-gradient(circle at 50% 0%, rgba(225, 29, 46, 0.22), transparent 42%),
+                radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.14), transparent 36%),
+                linear-gradient(180deg, rgba(4, 11, 29, 0.76) 0%, rgba(2, 6, 17, 0.90) 100%),
                 url('https://www.image2url.com/r2/default/files/1797934652873-2b3f64f7-8b48-4445-b573-e881232f62a7.jpg') center / cover no-repeat fixed;
             color: #f8fafc;
             overflow-x: hidden;
@@ -41,7 +43,7 @@
 
         .cb-logo-red {
             color: var(--cb-red-bright);
-            text-shadow: 0 0 14px rgba(225, 29, 46, 0.45);
+            text-shadow: 0 0 14px rgba(225, 29, 46, 0.5);
         }
 
         .cb-badge-red {
@@ -51,10 +53,10 @@
         }
 
         .cb-cabinet {
-            background: linear-gradient(180deg, rgba(14, 42, 102, 0.9) 0%, rgba(6, 20, 51, 0.92) 52%, rgba(2, 8, 23, 0.95) 100%);
+            background: linear-gradient(180deg, rgba(14, 42, 102, 0.9) 0%, rgba(6, 20, 51, 0.93) 52%, rgba(2, 8, 23, 0.96) 100%);
             border: 2px solid rgba(245, 194, 66, 0.88);
             box-shadow:
-                0 0 0 1px rgba(56, 189, 248, 0.32),
+                0 0 0 1px rgba(255, 42, 60, 0.25),
                 inset 0 1px 0 rgba(255, 255, 255, 0.18),
                 0 22px 48px rgba(0, 0, 0, 0.88);
         }
@@ -67,10 +69,7 @@
             transition: transform 0.12s ease, filter 0.12s ease;
         }
         .cb-btn-primary:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
-        .cb-btn-primary:active:not(:disabled) {
-            transform: translateY(4px);
-            box-shadow: 0 2px 0 #78350f;
-        }
+        .cb-btn-primary:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #78350f; }
         .cb-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
         .cb-btn-livechat {
@@ -83,41 +82,41 @@
         .cb-btn-livechat:hover { filter: brightness(1.08); transform: translateY(-1px); }
         .cb-btn-livechat:active { transform: translateY(3px); box-shadow: 0 2px 0 #6b0811; }
 
+        .garland-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 6px;
+            margin-bottom: 12px;
+        }
+        .bulb {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background: #1e293b;
+            transition: all 0.14s ease;
+        }
+        .bulb.is-gold { background: #fde047; box-shadow: 0 0 10px #facc15; transform: scale(1.15); }
+        .bulb.is-red { background: #ff3344; box-shadow: 0 0 10px #e11d2e; transform: scale(1.15); }
+        .bulb.is-green { background: #34d399; box-shadow: 0 0 10px #10b981; transform: scale(1.15); }
+
         .ticker-wrap {
-            background: linear-gradient(90deg, rgba(185, 14, 29, 0.24), rgba(6, 20, 51, 0.94), rgba(185, 14, 29, 0.24));
-            border-bottom: 1px solid rgba(245, 194, 66, 0.35);
+            background: linear-gradient(90deg, rgba(185, 14, 29, 0.28), rgba(6, 20, 51, 0.95), rgba(16, 185, 129, 0.22));
+            border-bottom: 1px solid rgba(245, 194, 66, 0.38);
             overflow: hidden;
             white-space: nowrap;
         }
         .ticker-track {
             display: inline-flex;
-            gap: 28px;
+            gap: 26px;
             padding: 8px 0;
-            animation: tickerScroll 28s linear infinite;
+            animation: tickerScroll 30s linear infinite;
             font-size: 12px;
         }
         .ticker-track:hover { animation-play-state: paused; }
         @keyframes tickerScroll {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
-        }
-
-        .bulb {
-            width: 10px;
-            height: 10px;
-            border-radius: 9999px;
-            background: #1e293b;
-            transition: all 0.12s ease;
-        }
-        .bulb.is-gold {
-            background: #fde047;
-            box-shadow: 0 0 10px #facc15, 0 0 18px rgba(250, 204, 21, 0.65);
-            transform: scale(1.15);
-        }
-        .bulb.is-red {
-            background: #ff3344;
-            box-shadow: 0 0 10px #e11d2e, 0 0 18px rgba(255, 51, 68, 0.65);
-            transform: scale(1.15);
         }
 
         .reel-window {
@@ -141,7 +140,7 @@
             .digit-tile { height: 62px; font-size: 1.9rem; }
         }
         .digit-tile.center-highlight {
-            background: linear-gradient(180deg, rgba(245, 194, 66, 0.12) 0%, rgba(245, 194, 66, 0.28) 50%, rgba(245, 194, 66, 0.12) 100%);
+            background: linear-gradient(180deg, rgba(245, 194, 66, 0.14) 0%, rgba(225, 29, 46, 0.28) 50%, rgba(245, 194, 66, 0.14) 100%);
             color: #ffe680;
             text-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
             border-top: 1.5px solid #f5c242;
@@ -163,7 +162,7 @@
             top: 50%;
             height: 2px;
             transform: translateY(-50%);
-            background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.9), transparent);
+            background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.95), transparent);
             pointer-events: none;
             z-index: 10;
         }
@@ -182,6 +181,7 @@
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between relative">
+    <canvas id="snowCanvas" class="overlay-canvas z-10"></canvas>
     <canvas id="fxCanvas" class="overlay-canvas z-30"></canvas>
 
     <header class="relative z-20 border-b border-amber-400/40 bg-[#030917]/95 backdrop-blur-md">
@@ -194,7 +194,7 @@
                     <div class="font-display font-black text-lg sm:text-xl leading-none tracking-wide">
                         <span class="cb-logo-red">CLICK</span><span class="text-white">BET</span><span class="cb-logo-red">88</span>
                     </div>
-                    <div class="text-[11px] font-semibold tracking-wider text-slate-300 uppercase mt-0.5">
+                    <div class="text-[11px] font-semibold tracking-wider text-emerald-300 uppercase mt-0.5">
                         Natal &amp; Tahun Baru • Spin Hoki
                     </div>
                 </div>
@@ -217,8 +217,10 @@
 
     <main class="relative z-20 flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-6">
         <div class="text-center mb-5">
-            <div class="inline-block px-3.5 py-1 rounded-md bg-red-700/90 border border-amber-300/60 text-white text-xs font-extrabold tracking-wider uppercase mb-2">
-                Event Resmi Clickbet88
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-red-700/90 border border-amber-300/60 text-white text-xs font-extrabold tracking-wider uppercase mb-2">
+                <span>🎄</span>
+                <span>Event Resmi Clickbet88</span>
+                <span>🎆</span>
             </div>
             <h1 class="font-display font-black text-2xl sm:text-4xl cb-title-gold tracking-wide">
                 SPIN HOKI NATARU - CLICKBET88
@@ -235,16 +237,16 @@
                         User ID Member
                     </label>
                     <input id="memberIdInput" type="text" placeholder="Contoh: CB88MEMBER01" autocomplete="off"
-                        class="w-full rounded-xl bg-[#020713] border border-amber-400/60 px-3.5 py-2.5 text-sm font-digital font-bold text-white focus:outline-none focus:border-sky-400">
+                        class="w-full rounded-xl bg-[#020713] border border-amber-400/60 px-3.5 py-2.5 text-sm font-digital font-bold text-white focus:outline-none focus:border-amber-300">
                 </div>
                 <button id="checkTicketBtn" type="button" onclick="checkMemberTickets()"
-                    class="py-2.5 px-5 rounded-xl bg-sky-400 hover:bg-sky-300 text-[#041026] font-extrabold text-sm uppercase tracking-wide cursor-pointer">
+                    class="py-2.5 px-5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#051129] font-extrabold text-sm uppercase tracking-wide cursor-pointer">
                     Cek Tiket
                 </button>
             </div>
             <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span id="memberStatusText" class="font-semibold text-slate-300">Status: Belum verifikasi ID.</span>
-                <span id="claimStateBadge" class="px-2.5 py-0.5 rounded bg-[#040d24] border border-amber-400/40 text-amber-300 font-bold">
+                <span id="claimStateBadge" class="px-2.5 py-0.5 rounded bg-[#040d24] border border-emerald-400/40 text-emerald-300 font-bold">
                     Siap Klaim
                 </span>
             </div>
@@ -252,16 +254,16 @@
 
         <section class="cb-cabinet rounded-2xl p-4 sm:p-6 relative">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span class="px-3 py-1 rounded-md bg-amber-400 text-[#051129] font-black text-xs uppercase">7-Reel Payline</span>
-                <span id="activeIdPill" class="px-3 py-1 rounded-md bg-[#030917] border border-sky-400/50 text-sky-300 text-xs font-digital font-bold">
+                <span class="px-3 py-1 rounded-md bg-red-600 text-white font-black text-xs uppercase border border-amber-300/60">7-Reel Payline</span>
+                <span id="activeIdPill" class="px-3 py-1 rounded-md bg-[#030917] border border-amber-400/50 text-amber-300 text-xs font-digital font-bold">
                     ID: -
                 </span>
             </div>
 
-            <div class="flex justify-between items-center px-1 mb-3" id="topBulbsRow"></div>
+            <div class="garland-row" id="topBulbsRow"></div>
 
             <div class="rounded-xl bg-[#020713] border border-amber-400/55 py-3 px-3 mb-4 text-center">
-                <div class="text-[11px] font-bold tracking-widest text-sky-300 uppercase">Nominal Bonus Terakhir</div>
+                <div class="text-[11px] font-bold tracking-widest text-emerald-300 uppercase">Nominal Bonus Terakhir</div>
                 <div id="liveJackpotText" class="font-digital font-black text-xl sm:text-3xl text-amber-300 mt-0.5">
                     IDR 10,240
                 </div>
@@ -327,14 +329,14 @@
             <div class="flex items-center gap-3">
                 <a href="https://click-lynk.com/LIVECHAT_CLICKBET88WL" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline font-bold">Live Chat Official</a>
                 <span>•</span>
-                <a href="https://click-lynk.com/TELEGRAM_OFFICIAL_CLICKBET88" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline font-bold">Telegram Official</a>
+                <a href="https://click-lynk.com/TELEGRAM_OFFICIAL_CLICKBET88" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline font-bold">Telegram Official</a>
             </div>
         </div>
     </footer>
 
     <div id="winModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="w-full max-w-md rounded-2xl bg-[#071636] border-2 border-amber-400 p-6 text-center shadow-2xl">
-            <div class="text-xs font-extrabold uppercase tracking-widest text-amber-300">Konfirmasi Bonus</div>
+            <div class="text-xs font-extrabold uppercase tracking-widest text-emerald-300">🎄 Konfirmasi Bonus Nataru 🎆</div>
             <h3 id="modalGameSource" class="font-display font-black text-xl text-white mt-1">SPIN HOKI NATARU</h3>
 
             <div class="my-4 py-4 px-3 rounded-xl bg-[#030917] border border-slate-600/60">
@@ -348,7 +350,7 @@
                 <button type="button" onclick="copyVoucherCode()" class="px-3 py-2 rounded-lg bg-amber-400 text-[#051129] font-extrabold text-xs cursor-pointer">SALIN</button>
             </div>
             <div id="copyFeedback" class="text-xs font-bold text-emerald-300 h-4 mb-2"></div>
-            <div id="syncFeedback" class="text-xs font-semibold text-sky-300 mb-3">Klik KLAIM untuk mencatat bonus dan mengirim notifikasi.</div>
+            <div id="syncFeedback" class="text-xs font-semibold text-amber-200 mb-3">Klik KLAIM untuk mencatat bonus dan mengirim notifikasi.</div>
 
             <button id="claimConfirmBtn" type="button" onclick="confirmClaimBonus()"
                 class="cb-btn-primary w-full py-3 rounded-xl font-extrabold text-sm uppercase tracking-wider cursor-pointer mb-2.5">
@@ -357,7 +359,7 @@
 
             <div class="grid grid-cols-2 gap-2.5 mb-2.5">
                 <a href="https://click-lynk.com/LIVECHAT_CLICKBET88WL" target="_blank" rel="noopener noreferrer" class="cb-btn-livechat py-2.5 px-3 rounded-lg font-extrabold text-xs">Live Chat</a>
-                <a href="https://click-lynk.com/TELEGRAM_OFFICIAL_CLICKBET88" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-lg bg-sky-500 text-white font-extrabold text-xs flex items-center justify-center">Telegram Official</a>
+                <a href="https://click-lynk.com/TELEGRAM_OFFICIAL_CLICKBET88" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center">Telegram Official</a>
             </div>
             <button type="button" onclick="closeWinModal()" class="w-full py-2 rounded-lg bg-[#0d265c] text-xs font-bold text-slate-200 cursor-pointer">Tutup</button>
         </div>
@@ -369,22 +371,6 @@
             CLAIM_LOG_URL: 'https://script.google.com/macros/s/AKfycbyWmU4nFJH51AXP003ol0sUymk1ghuRfl9BKjxeL2yPc3GtXkeTKxb9SzyW3_poon6y/exec',
             REQUEST_TIMEOUT_MS: 9000
         };
-
-        const LOCAL_EXCEL_TICKETS = {
-            'CB88MEMBER01': 3,
-            'TEST01': 2
-        };
-
-        const GIMMICK_WINNERS = [
-            { user: 'ri***88', prize: 'IDR 15,000' },
-            { user: 'dn***04', prize: 'IDR 14,620' },
-            { user: 'ak***91', prize: 'IDR 12,875' },
-            { user: 'mh***27', prize: 'IDR 15,000' },
-            { user: 'vw***63', prize: 'IDR 14,620' },
-            { user: 'sl***19', prize: 'IDR 12,875' },
-            { user: 'fd***52', prize: 'IDR 15,000' },
-            { user: 'yn***75', prize: 'IDR 14,620' }
-        ];
 
         const REEL_COUNT = 7;
         const MAX_PRIZE = 15000;
@@ -402,6 +388,25 @@
             makePrize(12875), makePrize(14620), makePrize(15000)
         ];
 
+        // Generator teks berjalan (gimmick nominal besar acak)
+        const TICKER_PREFIXES = ['ri', 'dn', 'ak', 'mh', 'vw', 'sl', 'fd', 'yn', 'rz', 'dm', 'al', 'tg'];
+        const TICKER_BIG_AMOUNTS = [
+            'IDR 12,875,000', 'IDR 15,000,000', 'IDR 18,500,000',
+            'IDR 22,400,000', 'IDR 25,000,000', 'IDR 30,800,000',
+            'IDR 38,250,000', 'IDR 45,000,000', 'IDR 50,000,000'
+        ];
+
+        function buildRandomTickerItems(count = 14) {
+            const list = [];
+            for (let i = 0; i < count; i++) {
+                const prefix = TICKER_PREFIXES[Math.floor(Math.random() * TICKER_PREFIXES.length)];
+                const suffix = String(Math.floor(10 + Math.random() * 89));
+                const amount = TICKER_BIG_AMOUNTS[Math.floor(Math.random() * TICKER_BIG_AMOUNTS.length)];
+                list.push({ user: `${prefix}***${suffix}`, prize: amount });
+            }
+            return list;
+        }
+
         let verifiedUserId = '';
         let remainingChances = 0;
         let isSpinning = false;
@@ -415,6 +420,7 @@
         let fxLoopActive = false;
         const sessionHistory = [];
         const particles = [];
+        let snowflakes = [];
 
         document.getElementById('memberIdInput').addEventListener('keydown', (e) => {
             if (e.key === 'Enter') checkMemberTickets();
@@ -422,21 +428,22 @@
 
         function renderTicker() {
             const track = document.getElementById('tickerTrack');
-            const items = [...GIMMICK_WINNERS, ...GIMMICK_WINNERS].map((w) =>
+            const items = buildRandomTickerItems(14);
+            const html = [...items, ...items].map((w) =>
                 `<div class="flex items-center gap-1.5 text-slate-200">
-                    <span class="px-1.5 py-0.5 rounded bg-red-600/80 text-white text-[10px] font-extrabold uppercase">Claim</span>
+                    <span class="px-1.5 py-0.5 rounded bg-red-600/85 text-white text-[10px] font-extrabold uppercase">Nataru</span>
                     <span class="font-digital text-amber-300 font-bold">${w.user}</span>
                     <span>meraih</span>
                     <span class="font-digital text-emerald-300 font-bold">${w.prize}</span>
                 </div>`
             ).join('');
-            track.innerHTML = items;
+            track.innerHTML = html;
         }
 
         function renderBulbs() {
             const row = document.getElementById('topBulbsRow');
             row.innerHTML = '';
-            for (let i = 0; i < 16; i++) {
+            for (let i = 0; i < 18; i++) {
                 const b = document.createElement('div');
                 b.className = 'bulb';
                 row.appendChild(b);
@@ -444,12 +451,54 @@
             setInterval(() => {
                 const bulbs = row.children;
                 for (let i = 0; i < bulbs.length; i++) {
-                    const active = (i + bulbStep) % 4 === 0;
-                    const alt = (i + bulbStep) % 8 === 0;
-                    bulbs[i].className = `bulb ${active ? (alt ? 'is-red' : 'is-gold') : ''}`;
+                    const phase = (i + bulbStep) % 3;
+                    let cls = '';
+                    if (phase === 0) cls = 'is-gold';
+                    else if (phase === 1) cls = 'is-red';
+                    else cls = 'is-green';
+                    bulbs[i].className = `bulb ${cls}`;
                 }
-                bulbStep = (bulbStep + 1) % 8;
-            }, 180);
+                bulbStep = (bulbStep + 1) % 3;
+            }, 240);
+        }
+
+        function initSnowfall() {
+            const canvas = document.getElementById('snowCanvas');
+            const ctx = canvas.getContext('2d');
+            const resize = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            };
+            resize();
+            window.addEventListener('resize', resize);
+
+            snowflakes = Array.from({ length: 48 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: 1.2 + Math.random() * 2.6,
+                vy: 0.5 + Math.random() * 1.1,
+                vx: (Math.random() - 0.5) * 0.5,
+                alpha: 0.25 + Math.random() * 0.5
+            }));
+
+            const tick = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const s of snowflakes) {
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    if (s.y > canvas.height) { s.y = -6; s.x = Math.random() * canvas.width; }
+                    if (s.x < 0) s.x = canvas.width;
+                    if (s.x > canvas.width) s.x = 0;
+                    ctx.globalAlpha = s.alpha;
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
         }
 
         function renderReelColumn(colIdx, centerDigit) {
@@ -490,24 +539,18 @@
             document.getElementById('soundIcon').textContent = soundEnabled ? 'Suara: ON' : 'Suara: OFF';
         }
 
-        function syncCanvasSize() {
+        function spawnConfettiBurst() {
             const canvas = document.getElementById('fxCanvas');
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', syncCanvasSize);
-
-        function spawnConfettiBurst() {
-            syncCanvasSize();
-            const canvas = document.getElementById('fxCanvas');
             const ctx = canvas.getContext('2d');
             const colors = ['#fde047', '#ff3344', '#34d399', '#f8fafc'];
-            for (let i = 0; i < 65; i++) {
+            for (let i = 0; i < 80; i++) {
                 particles.push({
-                    x: canvas.width * 0.5 + (Math.random() - 0.5) * 260,
-                    y: canvas.height * 0.42,
-                    vx: (Math.random() - 0.5) * 8,
-                    vy: -3 - Math.random() * 6,
+                    x: canvas.width * 0.5 + (Math.random() - 0.5) * 320,
+                    y: canvas.height * 0.38,
+                    vx: (Math.random() - 0.5) * 9,
+                    vy: -3.5 - Math.random() * 6.5,
                     size: 4 + Math.random() * 5,
                     color: colors[i % colors.length],
                     life: 1
@@ -522,18 +565,15 @@
                     p.x += p.vx;
                     p.y += p.vy;
                     p.vy += 0.22;
-                    p.life -= 0.018;
+                    p.life -= 0.017;
                     if (p.life <= 0) { particles.splice(i, 1); continue; }
                     ctx.globalAlpha = Math.max(0, p.life);
                     ctx.fillStyle = p.color;
                     ctx.fillRect(p.x, p.y, p.size, p.size * 0.7);
                 }
                 ctx.globalAlpha = 1;
-                if (particles.length > 0) {
-                    requestAnimationFrame(draw);
-                } else {
-                    fxLoopActive = false;
-                }
+                if (particles.length > 0) requestAnimationFrame(draw);
+                else fxLoopActive = false;
             };
             requestAnimationFrame(draw);
         }
@@ -542,7 +582,7 @@
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), API_CONFIG.REQUEST_TIMEOUT_MS);
             try {
-                return await fetch(url, { ...options, signal: controller.signal });
+                return await fetch(url, { ...options, signal: controller.signal, cache: 'no-store' });
             } finally {
                 clearTimeout(timer);
             }
@@ -560,31 +600,26 @@
             btn.textContent = 'MENCEK...';
 
             try {
-                let tickets = 0;
-                if (API_CONFIG.TICKET_CHECK_URL) {
-                    const sep = API_CONFIG.TICKET_CHECK_URL.includes('?') ? '&' : '?';
-                    const res = await fetchWithTimeout(`${API_CONFIG.TICKET_CHECK_URL}${sep}action=tickets&user_id=${encodeURIComponent(rawId)}`);
-                    const data = await res.json();
-                    tickets = Number(data.tickets || 0);
-                } else {
-                    tickets = Number(LOCAL_EXCEL_TICKETS[rawId] || 0);
-                }
+                const sep = API_CONFIG.TICKET_CHECK_URL.includes('?') ? '&' : '?';
+                const res = await fetchWithTimeout(`${API_CONFIG.TICKET_CHECK_URL}${sep}user_id=${encodeURIComponent(rawId)}`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
 
                 verifiedUserId = rawId;
-                remainingChances = Math.max(0, tickets);
+                remainingChances = Math.max(0, Number(data.tickets || 0));
                 document.getElementById('spinCountDisplay').textContent = remainingChances;
                 document.getElementById('activeIdPill').textContent = `ID: ${verifiedUserId}`;
 
-                if (remainingChances > 0) {
+                if (data.ok && remainingChances > 0) {
                     document.getElementById('memberStatusText').textContent = `Status: ${verifiedUserId} aktif (${remainingChances} tiket).`;
                     document.getElementById('spinButton').disabled = false;
                     document.getElementById('statusMessage').innerHTML = `Siap spin untuk <span class="text-amber-300 font-extrabold">${verifiedUserId}</span>.`;
                 } else {
-                    document.getElementById('memberStatusText').textContent = `Status: ${verifiedUserId} tidak memiliki sisa tiket.`;
+                    document.getElementById('memberStatusText').textContent = data.error || `Status: ${verifiedUserId} tidak memiliki sisa tiket.`;
                     document.getElementById('spinButton').disabled = true;
                 }
-            } catch (_) {
-                document.getElementById('memberStatusText').textContent = 'Status: Gagal memeriksa tiket. Silakan coba lagi.';
+            } catch (err) {
+                document.getElementById('memberStatusText').textContent = `Status: Gagal memeriksa tiket (${err.message || 'cek deployment'}).`;
             } finally {
                 btn.disabled = false;
                 btn.textContent = 'Cek Tiket';
@@ -592,24 +627,18 @@
         }
 
         async function recordSpinAndNotifyLark(payload) {
-            if (!API_CONFIG.CLAIM_LOG_URL) {
-                return { ok: true, prize: null, lark_sent: false, mode: 'local' };
+            const res = await fetchWithTimeout(API_CONFIG.CLAIM_LOG_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            if (typeof data.remaining_tickets === 'number') {
+                remainingChances = Math.max(0, data.remaining_tickets);
+                document.getElementById('spinCountDisplay').textContent = remainingChances;
             }
-            try {
-                const res = await fetchWithTimeout(API_CONFIG.CLAIM_LOG_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(payload)
-                });
-                const data = await res.json();
-                if (typeof data.remaining_tickets === 'number') {
-                    remainingChances = data.remaining_tickets;
-                    document.getElementById('spinCountDisplay').textContent = remainingChances;
-                }
-                return data;
-            } catch (_) {
-                return { ok: false, prize: null, lark_sent: false };
-            }
+            return data;
         }
 
         function pushHistory(entry) {
@@ -618,8 +647,8 @@
             const list = document.getElementById('sessionHistoryList');
             list.innerHTML = sessionHistory.map((item) =>
                 `<li class="flex items-center justify-between rounded bg-[#030917] px-2.5 py-1.5 border border-slate-700/60">
-                    <span class="font-digital text-sky-300">${item.userId}</span>
-                    <span class="font-bold text-amber-300">${item.formatted}</span>
+                    <span class="font-digital text-amber-300">${item.userId}</span>
+                    <span class="font-bold text-emerald-300">${item.formatted}</span>
                     <span class="text-slate-400">${item.voucher}</span>
                 </li>`
             ).join('');
@@ -646,22 +675,24 @@
                 }, 55);
             }
 
-            const payload = {
-                user_id: verifiedUserId,
-                voucher_code: voucher,
-                bonus_value: localPrize.value,
-                bonus_formatted: localPrize.formatted,
-                payline: localPrize.digits.join('-'),
-                timestamp: new Date().toISOString()
-            };
+            let serverData = null;
+            try {
+                serverData = await recordSpinAndNotifyLark({
+                    user_id: verifiedUserId,
+                    voucher_code: voucher,
+                    bonus_value: localPrize.value,
+                    payline: localPrize.digits.join('-')
+                });
+            } catch (_) {
+                serverData = null;
+            }
 
-            const serverData = await recordSpinAndNotifyLark(payload);
-            const finalPrize = serverData && serverData.prize && serverData.prize.value
+            const finalPrize = serverData && serverData.ok && serverData.prize && serverData.prize.value
                 ? makePrize(serverData.prize.value)
                 : localPrize;
 
             for (let col = 0; col < REEL_COUNT; col++) {
-                await new Promise((r) => setTimeout(r, 260 + col * 115));
+                await new Promise((r) => setTimeout(r, 240 + col * 105));
                 clearInterval(intervals[col]);
                 const colEl = document.getElementById(`reel-col-${col}`);
                 colEl.classList.remove('reel-spinning');
@@ -670,11 +701,6 @@
                 void colEl.offsetWidth;
                 colEl.classList.add('reel-landed');
                 playStop();
-            }
-
-            if (!API_CONFIG.CLAIM_LOG_URL) {
-                remainingChances = Math.max(0, remainingChances - 1);
-                document.getElementById('spinCountDisplay').textContent = remainingChances;
             }
 
             const finalVoucher = (serverData && serverData.voucher_code) || voucher;
@@ -731,18 +757,19 @@
             claimBtn.disabled = true;
             claimBtn.textContent = 'MEMPROSES...';
 
-            const alreadySynced = pendingClaim.serverData && pendingClaim.serverData.ok;
-            const result = alreadySynced
-                ? pendingClaim.serverData
-                : await recordSpinAndNotifyLark({
-                    user_id: pendingClaim.user_id,
-                    voucher_code: pendingClaim.voucher_code,
-                    bonus_value: pendingClaim.bonus_value,
-                    bonus_formatted: pendingClaim.bonus_formatted,
-                    payline: pendingClaim.payline,
-                    action: 'claim',
-                    timestamp: new Date().toISOString()
-                });
+            let result = pendingClaim.serverData;
+            if (!result || !result.ok) {
+                try {
+                    result = await recordSpinAndNotifyLark({
+                        user_id: pendingClaim.user_id,
+                        voucher_code: pendingClaim.voucher_code,
+                        bonus_value: pendingClaim.bonus_value,
+                        payline: pendingClaim.payline
+                    });
+                } catch (_) {
+                    result = null;
+                }
+            }
 
             pushHistory({
                 userId: pendingClaim.user_id,
@@ -778,6 +805,7 @@
 
         renderTicker();
         renderBulbs();
+        initSnowfall();
         initReels();
     </script>
 </body>
