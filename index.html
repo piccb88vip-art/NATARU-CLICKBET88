@@ -1,902 +1,784 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPIN HOKI NATARU - CLICKBET88</title>
-  <style>
-    :root {
-      --bg-dark: #071124;
-      --bg-card: #0c1d3b;
-      --bg-panel: #09152c;
-      --red: #e11d2e;
-      --red-glow: rgba(225, 29, 46, 0.35);
-      --gold: #f3c65f;
-      --gold-dim: rgba(243, 198, 95, 0.28);
-      --text: #f3f6fc;
-      --muted: #9eb0cc;
-      --border: rgba(243, 198, 95, 0.26);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIN HOKI NATARU - CLICKBET88</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@700;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    <style>
+        :root {
+            --cb-navy-dark: #030917;
+            --cb-navy-mid: #08193d;
+            --cb-royal: #0f2c6b;
+            --cb-red: #e11d2e;
+            --cb-red-bright: #ff2a3c;
+            --cb-gold: #f5c242;
+            --cb-gold-bright: #ffe680;
+            --cb-cyan: #38bdf8;
+        }
 
-    body {
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(225, 29, 46, 0.16), transparent 42%),
-        radial-gradient(circle at 80% 20%, rgba(243, 198, 95, 0.10), transparent 35%),
-        var(--bg-dark);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
-    }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background:
+                linear-gradient(180deg, rgba(4, 11, 29, 0.74) 0%, rgba(2, 6, 17, 0.88) 100%),
+                url('https://www.image2url.com/r2/default/files/1797934652873-2b3f64f7-8b48-4445-b573-e881232f62a7.jpg') center / cover no-repeat fixed;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(7, 17, 36, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
+        .font-display { font-family: 'Cinzel Decorative', serif; }
+        .font-digital { font-family: 'Orbitron', sans-serif; }
 
-    .topbar-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+        .cb-title-gold {
+            color: #ffe680;
+            text-shadow: 0 3px 0 #78350f, 0 10px 24px rgba(0, 0, 0, 0.92);
+        }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+        .cb-logo-red {
+            color: var(--cb-red-bright);
+            text-shadow: 0 0 14px rgba(225, 29, 46, 0.45);
+        }
 
-    .brand-badge {
-      background: linear-gradient(135deg, #ff2a3c, #b50d1c);
-      color: #fff;
-      font-weight: 800;
-      font-size: 15px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      letter-spacing: 0.5px;
-      box-shadow: 0 0 16px var(--red-glow);
-    }
+        .cb-badge-red {
+            background: linear-gradient(180deg, #ff3344 0%, #b90e1d 100%);
+            border: 1px solid rgba(255, 190, 196, 0.75);
+            box-shadow: 0 0 18px rgba(225, 29, 46, 0.45);
+        }
 
-    .brand-wordmark {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-    }
+        .cb-cabinet {
+            background: linear-gradient(180deg, rgba(14, 42, 102, 0.9) 0%, rgba(6, 20, 51, 0.92) 52%, rgba(2, 8, 23, 0.95) 100%);
+            border: 2px solid rgba(245, 194, 66, 0.88);
+            box-shadow:
+                0 0 0 1px rgba(56, 189, 248, 0.32),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18),
+                0 22px 48px rgba(0, 0, 0, 0.88);
+        }
 
-    .brand-wordmark .red { color: #ff2a3c; }
-    .brand-wordmark .white { color: #ffffff; }
+        .cb-btn-primary {
+            background: linear-gradient(180deg, #fff0a8 0%, #eab308 52%, #9a3412 100%);
+            color: #051129;
+            border: 2px solid #fef08a;
+            box-shadow: 0 6px 0 #78350f, 0 14px 26px rgba(0, 0, 0, 0.72);
+            transition: transform 0.12s ease, filter 0.12s ease;
+        }
+        .cb-btn-primary:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+        .cb-btn-primary:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #78350f;
+        }
+        .cb-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.4px;
-    }
+        .cb-btn-livechat {
+            background: linear-gradient(180deg, #ff3b4c 0%, #b90e1d 100%);
+            color: #ffffff;
+            border: 1.5px solid rgba(254, 202, 202, 0.75);
+            box-shadow: 0 5px 0 #6b0811, 0 12px 22px rgba(0, 0, 0, 0.55);
+            transition: transform 0.12s ease, filter 0.12s ease;
+        }
+        .cb-btn-livechat:hover { filter: brightness(1.08); transform: translateY(-1px); }
+        .cb-btn-livechat:active { transform: translateY(3px); box-shadow: 0 2px 0 #6b0811; }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+        .ticker-wrap {
+            background: linear-gradient(90deg, rgba(185, 14, 29, 0.24), rgba(6, 20, 51, 0.94), rgba(185, 14, 29, 0.24));
+            border-bottom: 1px solid rgba(245, 194, 66, 0.35);
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .ticker-track {
+            display: inline-flex;
+            gap: 28px;
+            padding: 8px 0;
+            animation: tickerScroll 28s linear infinite;
+            font-size: 12px;
+        }
+        .ticker-track:hover { animation-play-state: paused; }
+        @keyframes tickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
 
-    .pill {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-    }
+        .bulb {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background: #1e293b;
+            transition: all 0.12s ease;
+        }
+        .bulb.is-gold {
+            background: #fde047;
+            box-shadow: 0 0 10px #facc15, 0 0 18px rgba(250, 204, 21, 0.65);
+            transform: scale(1.15);
+        }
+        .bulb.is-red {
+            background: #ff3344;
+            box-shadow: 0 0 10px #e11d2e, 0 0 18px rgba(255, 51, 68, 0.65);
+            transform: scale(1.15);
+        }
 
-    .btn {
-      border: none;
-      border-radius: 9px;
-      padding: 10px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
-    }
+        .reel-window {
+            background: linear-gradient(180deg, #020611 0%, #091d4a 50%, #020611 100%);
+            border: 1.5px solid rgba(245, 194, 66, 0.6);
+            box-shadow: inset 0 14px 22px rgba(0, 0, 0, 0.92), inset 0 -14px 22px rgba(0, 0, 0, 0.92);
+        }
 
-    .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .digit-tile {
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: #94a3b8;
+            user-select: none;
+        }
+        @media (min-width: 640px) {
+            .digit-tile { height: 62px; font-size: 1.9rem; }
+        }
+        .digit-tile.center-highlight {
+            background: linear-gradient(180deg, rgba(245, 194, 66, 0.12) 0%, rgba(245, 194, 66, 0.28) 50%, rgba(245, 194, 66, 0.12) 100%);
+            color: #ffe680;
+            text-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
+            border-top: 1.5px solid #f5c242;
+            border-bottom: 1.5px solid #f5c242;
+        }
 
-    .btn-gold {
-      background: linear-gradient(180deg, #fce08b, #d8a238);
-      color: #16181f;
-      box-shadow: 0 6px 20px rgba(243, 198, 95, 0.25);
-    }
+        .reel-spinning .digit-tile { filter: blur(1.4px); color: #fef08a; }
+        .reel-landed { animation: reelBounce 0.22s ease-out; }
+        @keyframes reelBounce {
+            0% { transform: translateY(-6px); }
+            65% { transform: translateY(3px); }
+            100% { transform: translateY(0); }
+        }
 
-    .btn-red {
-      background: linear-gradient(180deg, #ff3344, #b90e1d);
-      color: #fff;
-      box-shadow: 0 6px 18px var(--red-glow);
-    }
+        .payline-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 2px;
+            transform: translateY(-50%);
+            background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.9), transparent);
+            pointer-events: none;
+            z-index: 10;
+        }
 
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
+        .overlay-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
 
-    .ticker-wrap {
-      background: linear-gradient(90deg, rgba(185, 14, 29, 0.22), rgba(12, 29, 59, 0.9), rgba(185, 14, 29, 0.22));
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-      white-space: nowrap;
-    }
-
-    .ticker-track {
-      display: inline-flex;
-      gap: 28px;
-      padding: 8px 0;
-      animation: marquee 28s linear infinite;
-      font-size: 13px;
-    }
-
-    .ticker-track:hover { animation-play-state: paused; }
-
-    .ticker-item strong { color: var(--gold); }
-    .ticker-item .tag { color: #ff5b69; font-weight: 700; margin-right: 4px; }
-
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 24px 18px 48px;
-      display: grid;
-      gap: 18px;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 8px 0 4px;
-    }
-
-    .hero-kicker {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: var(--gold);
-      background: rgba(243, 198, 95, 0.12);
-      border: 1px solid var(--gold-dim);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .hero h1 {
-      font-size: clamp(26px, 4.4vw, 40px);
-      font-weight: 800;
-      letter-spacing: 0.4px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 640px;
-      margin: 8px auto 0;
-      font-size: 14px;
-    }
-
-    .card {
-      background: linear-gradient(180deg, rgba(16, 38, 77, 0.9), var(--bg-card));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
-    }
-
-    .verify-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .input-id {
-      width: 100%;
-      background: var(--bg-panel);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      text-transform: uppercase;
-    }
-
-    .input-id:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-
-    .status-line {
-      margin-top: 10px;
-      font-size: 13px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .machine-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .machine-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--gold);
-      letter-spacing: 0.5px;
-    }
-
-    .last-prize {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .last-prize span {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-
-    .last-prize strong {
-      font-size: 26px;
-      color: var(--gold);
-      letter-spacing: 0.6px;
-    }
-
-    .reels {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-      background: var(--bg-panel);
-      padding: 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .reel {
-      background: linear-gradient(180deg, #0c1b36, #142a52 50%, #0c1b36);
-      border: 1px solid var(--gold-dim);
-      border-radius: 10px;
-      height: 118px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-weight: 800;
-    }
-
-    .reel .digit-prev,
-    .reel .digit-next {
-      font-size: 16px;
-      color: rgba(243, 246, 252, 0.32);
-    }
-
-    .reel .digit-main {
-      font-size: 32px;
-      color: #fff;
-      padding: 2px 10px;
-      border-radius: 8px;
-      background: rgba(225, 29, 46, 0.22);
-      border: 1px solid rgba(255, 75, 92, 0.45);
-    }
-
-    .spin-controls {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-    }
-
-    .btn-spin {
-      width: 100%;
-      padding: 14px 18px;
-      font-size: 16px;
-    }
-
-    .bottom-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 18px;
-    }
-
-    .section-title {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      color: var(--gold);
-      margin-bottom: 12px;
-      text-transform: uppercase;
-    }
-
-    .history-list {
-      display: grid;
-      gap: 8px;
-    }
-
-    .history-item {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 10px;
-      align-items: center;
-      background: var(--bg-panel);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
-    }
-
-    .history-code {
-      color: var(--muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-    }
-
-    .pool-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .pool-chip {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--gold);
-    }
-
-    /* Modal Klaim */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 8, 18, 0.78);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal-card {
-      width: 100%;
-      max-width: 440px;
-      background: linear-gradient(180deg, #132952, #0a162e);
-      border: 1px solid var(--gold);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .modal-header h2 {
-      font-size: 18px;
-      color: var(--gold);
-    }
-
-    .summary-box {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: grid;
-      gap: 8px;
-      margin-bottom: 16px;
-      font-size: 14px;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .summary-row span { color: var(--muted); }
-    .summary-row strong { color: #fff; }
-
-    .voucher-box {
-      display: none;
-      background: rgba(225, 29, 46, 0.14);
-      border: 1px dashed #ff5b69;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
-      text-align: center;
-    }
-
-    .voucher-box.show { display: block; }
-    .voucher-code {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--gold);
-      margin: 4px 0 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    .modal-actions {
-      display: grid;
-      gap: 10px;
-    }
-
-    @media (max-width: 780px) {
-      .bottom-grid { grid-template-columns: 1fr; }
-      .reels { gap: 5px; padding: 10px; }
-      .reel { height: 92px; }
-      .reel .digit-main { font-size: 22px; padding: 2px 6px; }
-      .spin-controls { grid-template-columns: 1fr; }
-    }
-  </style>
+        @media (max-width: 640px) {
+            body { background-attachment: scroll; }
+        }
+    </style>
 </head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-badge">88</div>
-        <div>
-          <div class="brand-wordmark">
-            <span class="red">CLICK</span><span class="white">BET</span><span class="red">88</span>
-          </div>
-          <div class="brand-sub">EVENT RESMI NATARU &amp; TAHUN BARU</div>
-        </div>
-      </div>
+<body class="min-h-screen flex flex-col justify-between relative">
+    <canvas id="fxCanvas" class="overlay-canvas z-30"></canvas>
 
-      <div class="top-actions">
-        <div class="pill">Tiket: <span id="topTickets">0</span></div>
-        <button class="btn btn-ghost" id="soundToggle" type="button">Suara: ON</button>
-      </div>
+    <header class="relative z-20 border-b border-amber-400/40 bg-[#030917]/95 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="cb-badge-red w-10 h-10 rounded-xl text-white font-display font-black text-xl flex items-center justify-center">
+                    88
+                </div>
+                <div>
+                    <div class="font-display font-black text-lg sm:text-xl leading-none tracking-wide">
+                        <span class="cb-logo-red">CLICK</span><span class="text-white">BET</span><span class="cb-logo-red">88</span>
+                    </div>
+                    <div class="text-[11px] font-semibold tracking-wider text-slate-300 uppercase mt-0.5">
+                        Natal &amp; Tahun Baru • Spin Hoki
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <div class="px-3.5 py-1.5 rounded-lg bg-[#091c45] border border-amber-400/50 text-xs sm:text-sm font-bold text-slate-100">
+                    Tiket: <span id="spinCountDisplay" class="text-amber-300 font-black">-</span>
+                </div>
+                <button id="soundToggleBtn" type="button" onclick="toggleSound()" class="px-3 py-1.5 rounded-lg bg-[#091c45] hover:bg-[#102c66] border border-slate-400/40 text-xs sm:text-sm font-bold cursor-pointer">
+                    <span id="soundIcon">Suara: ON</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="ticker-wrap relative z-20" aria-label="Informasi pemenang terbaru">
+        <div class="ticker-track" id="tickerTrack"></div>
     </div>
-  </header>
 
-  <div class="ticker-wrap" aria-label="Daftar pemenang terbaru">
-    <div class="ticker-track" id="tickerTrack"></div>
-  </div>
-
-  <main class="container">
-    <section class="hero">
-      <div class="hero-kicker">EVENT RESMI CLICKBET88</div>
-      <h1>SPIN HOKI NATARU - CLICKBET88</h1>
-      <p>Masukkan User ID untuk memeriksa tiket aktif, putar 7-reel payline, lalu klik Klaim untuk menerbitkan kode voucher bonus Anda.</p>
-    </section>
-
-    <section class="card">
-      <label class="section-title" for="userIdInput">User ID Member</label>
-      <div class="verify-row">
-        <input class="input-id" id="userIdInput" type="text" placeholder="Contoh: CB88MEMBER01" autocomplete="off" />
-        <button class="btn btn-gold" id="checkTicketBtn" type="button">CEK TIKET</button>
-      </div>
-      <div class="status-line">
-        <span id="statusText">Silakan masukkan User ID untuk memeriksa tiket.</span>
-        <span id="activeIdBadge">ID: -</span>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="machine-head">
-        <div class="machine-title">7-REEL PAYLINE</div>
-        <div class="pill" id="machineIdLabel">ID: -</div>
-      </div>
-
-      <div class="last-prize">
-        <span>Nominal Bonus Terakhir</span>
-        <strong id="lastPrizeText">IDR 0</strong>
-      </div>
-
-      <div class="reels" id="reelsContainer"></div>
-
-      <div class="spin-controls">
-        <button class="btn btn-gold btn-spin" id="spinBtn" type="button" disabled>MULAI SPIN</button>
-        <a
-          class="btn btn-red"
-          href="https://click-lynk.com/LIVECHAT_CLICKBET88WL"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          LIVE CHAT
-        </a>
-      </div>
-    </section>
-
-    <section class="bottom-grid">
-      <div class="card">
-        <div class="section-title">Riwayat Spin Sesi Ini</div>
-        <div class="history-list" id="historyList">
-          <div class="history-item">
-            <span class="history-code">Belum ada riwayat spin pada sesi ini.</span>
-            <span>-</span>
-            <span>-</span>
-          </div>
+    <main class="relative z-20 flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-6">
+        <div class="text-center mb-5">
+            <div class="inline-block px-3.5 py-1 rounded-md bg-red-700/90 border border-amber-300/60 text-white text-xs font-extrabold tracking-wider uppercase mb-2">
+                Event Resmi Clickbet88
+            </div>
+            <h1 class="font-display font-black text-2xl sm:text-4xl cb-title-gold tracking-wide">
+                SPIN HOKI NATARU - CLICKBET88
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1.5 max-w-2xl mx-auto">
+                Verifikasi User ID member, putar 7 kolom payline, lalu klik <span class="text-amber-300 font-bold">KLAIM</span> pada jendela hasil untuk menerbitkan kode voucher bonus (maks <span class="text-amber-300 font-bold">IDR 15,000</span>).
+            </p>
         </div>
-      </div>
 
-      <div class="card">
-        <div class="section-title">Pool Nominal Bonus</div>
-        <div class="pool-grid">
-          <div class="pool-chip">5,125</div>
-          <div class="pool-chip">7,365</div>
-          <div class="pool-chip">8,010</div>
-          <div class="pool-chip">8,546</div>
-          <div class="pool-chip">8,986</div>
-          <div class="pool-chip">10,240</div>
-          <div class="pool-chip">12,875</div>
-          <div class="pool-chip">14,620</div>
-          <div class="pool-chip">15,000</div>
+        <section class="cb-cabinet rounded-2xl p-4 mb-4">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5">
+                <div class="flex-1">
+                    <label for="memberIdInput" class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300 mb-1">
+                        User ID Member
+                    </label>
+                    <input id="memberIdInput" type="text" placeholder="Contoh: CB88MEMBER01" autocomplete="off"
+                        class="w-full rounded-xl bg-[#020713] border border-amber-400/60 px-3.5 py-2.5 text-sm font-digital font-bold text-white focus:outline-none focus:border-sky-400">
+                </div>
+                <button id="checkTicketBtn" type="button" onclick="checkMemberTickets()"
+                    class="py-2.5 px-5 rounded-xl bg-sky-400 hover:bg-sky-300 text-[#041026] font-extrabold text-sm uppercase tracking-wide cursor-pointer">
+                    Cek Tiket
+                </button>
+            </div>
+            <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span id="memberStatusText" class="font-semibold text-slate-300">Status: Belum verifikasi ID.</span>
+                <span id="claimStateBadge" class="px-2.5 py-0.5 rounded bg-[#040d24] border border-amber-400/40 text-amber-300 font-bold">
+                    Siap Klaim
+                </span>
+            </div>
+        </section>
+
+        <section class="cb-cabinet rounded-2xl p-4 sm:p-6 relative">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-md bg-amber-400 text-[#051129] font-black text-xs uppercase">7-Reel Payline</span>
+                <span id="activeIdPill" class="px-3 py-1 rounded-md bg-[#030917] border border-sky-400/50 text-sky-300 text-xs font-digital font-bold">
+                    ID: -
+                </span>
+            </div>
+
+            <div class="flex justify-between items-center px-1 mb-3" id="topBulbsRow"></div>
+
+            <div class="rounded-xl bg-[#020713] border border-amber-400/55 py-3 px-3 mb-4 text-center">
+                <div class="text-[11px] font-bold tracking-widest text-sky-300 uppercase">Nominal Bonus Terakhir</div>
+                <div id="liveJackpotText" class="font-digital font-black text-xl sm:text-3xl text-amber-300 mt-0.5">
+                    IDR 10,240
+                </div>
+            </div>
+
+            <div class="relative rounded-xl bg-[#020611] p-2 sm:p-3 border-2 border-amber-400/65">
+                <div class="payline-bar"></div>
+                <div class="grid grid-cols-7 gap-1 sm:gap-2 relative z-20" id="reelsGrid">
+                    <div class="reel-window rounded-lg h-40 sm:h-48 overflow-hidden" id="reel-col-0"><div class="reel-strip" id="reel-strip-0"></div></div>
+                    <div class="reel-window rounded-lg h-40 sm:h-48 overflow-hidden" id="reel-col-1"><div class="reel-strip" id="reel-strip-1"></div></div>
+                    <div class="reel-window rounded-lg h-40 sm:h-48 overflow-hidden" id="reel-col-2"><div class="reel-strip" id="reel-strip-2"></div></div>
+                    <div class="reel-window rounded-lg h-40 sm:h-48 overflow-hidden" id="reel-col-3"><div class="reel-strip" id="reel-strip-3"></div></div>
+                    <div class="reel-window rounded-lg h-40 sm:h-48 overflow-hidden" id="reel-col-4"><div class="reel-strip" id="reel-strip-4"></div></div>
+                    <div class="reel-window rounded-lg h-40 sm:h-48 overflow-hidden" id="reel-col-5"><div class="reel-strip" id="reel-strip-5"></div></div>
+                    <div class="reel-window rounded-lg h-40 sm:h-48 overflow-hidden" id="reel-col-6"><div class="reel-strip" id="reel-strip-6"></div></div>
+                </div>
+            </div>
+
+            <div id="statusMessage" class="mt-3 text-center text-xs sm:text-sm font-semibold text-slate-100 bg-[#030917] rounded-lg py-2.5 px-3 border border-slate-600/50">
+                Masukkan User ID lalu klik <span class="text-amber-300 font-extrabold">Cek Tiket</span> untuk membuka tombol spin.
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                <button id="spinButton" type="button" onclick="startLuckySpin()" disabled
+                    class="cb-btn-primary sm:col-span-8 py-3.5 px-6 rounded-xl font-extrabold text-base sm:text-lg uppercase tracking-wider cursor-pointer">
+                    <span id="spinBtnText">SPIN SEKARANG</span>
+                </button>
+                <a href="https://click-lynk.com/LIVECHAT_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
+                    class="cb-btn-livechat sm:col-span-4 py-3.5 px-4 rounded-xl font-extrabold text-sm sm:text-base uppercase tracking-wider flex items-center justify-center">
+                    Live Chat
+                </a>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+            <section class="rounded-xl bg-[#051029]/95 border border-amber-400/40 p-4">
+                <h2 class="font-extrabold text-xs sm:text-sm text-amber-300 uppercase tracking-wide mb-2.5">Riwayat Spin Sesi Ini</h2>
+                <ul id="sessionHistoryList" class="space-y-1.5 text-xs text-slate-300">
+                    <li class="text-slate-400">Belum ada spin tercatat di sesi ini.</li>
+                </ul>
+            </section>
+
+            <section class="rounded-xl bg-[#051029]/95 border border-amber-400/40 p-4">
+                <h2 class="font-extrabold text-xs sm:text-sm text-amber-300 uppercase tracking-wide mb-2.5">Pool Nominal Bonus</h2>
+                <div class="grid grid-cols-3 gap-2 text-xs font-digital">
+                    <div class="rounded-lg bg-[#0b2152] border border-amber-400/60 p-2 text-center font-bold text-amber-300">5,125</div>
+                    <div class="rounded-lg bg-[#071533] border border-slate-600/50 p-2 text-center text-emerald-300">7,365</div>
+                    <div class="rounded-lg bg-[#071533] border border-slate-600/50 p-2 text-center text-emerald-300">8,010</div>
+                    <div class="rounded-lg bg-[#071533] border border-slate-600/50 p-2 text-center text-emerald-300">8,546</div>
+                    <div class="rounded-lg bg-[#071533] border border-slate-600/50 p-2 text-center text-emerald-300">8,986</div>
+                    <div class="rounded-lg bg-[#071533] border border-amber-400/60 p-2 text-center font-bold text-amber-300">10,240</div>
+                    <div class="rounded-lg bg-[#071533] border border-slate-600/50 p-2 text-center text-emerald-300">12,875</div>
+                    <div class="rounded-lg bg-[#071533] border border-slate-600/50 p-2 text-center text-emerald-300">14,620</div>
+                    <div class="rounded-lg bg-[#071533] border border-amber-400/60 p-2 text-center font-bold text-amber-300">15,000</div>
+                </div>
+            </section>
         </div>
-      </div>
-    </section>
-  </main>
+    </main>
 
-  <div class="modal-backdrop" id="claimModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="modalTitle">Selamat! Bonus Siap Diklaim</h2>
-        <button class="btn btn-ghost" id="closeModalBtn" type="button">Tutup</button>
-      </div>
+    <footer class="relative z-20 border-t border-slate-700/60 bg-[#020713] py-4 px-4 text-center text-xs text-slate-300">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>© 2026 <span class="cb-logo-red font-bold">CLICK</span><span class="text-white font-bold">BET</span><span class="cb-logo-red font-bold">88</span> — Event Natal &amp; Tahun Baru</div>
+            <div class="flex items-center gap-3">
+                <a href="https://click-lynk.com/LIVECHAT_CLICKBET88WL" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline font-bold">Live Chat Official</a>
+                <span>•</span>
+                <a href="https://click-lynk.com/TELEGRAM_OFFICIAL_CLICKBET88" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline font-bold">Telegram Official</a>
+            </div>
+        </div>
+    </footer>
 
-      <div class="summary-box">
-        <div class="summary-row"><span>User ID</span><strong id="modalUserId">-</strong></div>
-        <div class="summary-row"><span>Nominal Bonus</span><strong id="modalBonus">-</strong></div>
-        <div class="summary-row"><span>Payline</span><strong id="modalPayline">-</strong></div>
-        <div class="summary-row"><span>Sisa Tiket</span><strong id="modalTickets">-</strong></div>
-      </div>
+    <div id="winModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="w-full max-w-md rounded-2xl bg-[#071636] border-2 border-amber-400 p-6 text-center shadow-2xl">
+            <div class="text-xs font-extrabold uppercase tracking-widest text-amber-300">Konfirmasi Bonus</div>
+            <h3 id="modalGameSource" class="font-display font-black text-xl text-white mt-1">SPIN HOKI NATARU</h3>
 
-      <div class="voucher-box" id="voucherBox">
-        <div class="brand-sub">KODE VOUCHER KLAIM</div>
-        <div class="voucher-code" id="voucherCodeText">-</div>
-        <button class="btn btn-ghost" id="copyVoucherBtn" type="button">Salin Kode Voucher</button>
-      </div>
+            <div class="my-4 py-4 px-3 rounded-xl bg-[#030917] border border-slate-600/60">
+                <div class="text-xs text-slate-300 uppercase">Nominal Bonus</div>
+                <div id="modalPrizeAmount" class="font-digital font-black text-3xl text-amber-300 mt-1">IDR 10,240</div>
+                <div id="modalComboDigits" class="font-digital text-xs text-emerald-300 mt-1">PAYLINE: 0 - 0 - 1 - 0 - 2 - 4 - 0</div>
+            </div>
 
-      <div class="modal-actions">
-        <button class="btn btn-gold" id="confirmClaimBtn" type="button">KLAIM</button>
-        <a
-          class="btn btn-red"
-          href="https://click-lynk.com/LIVECHAT_CLICKBET88WL"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Hubungi Live Chat
-        </a>
-      </div>
+            <div class="flex items-center justify-center gap-2 mb-2">
+                <input id="voucherCodeInput" type="text" readonly value="CB88-8888" class="bg-[#030917] border border-amber-400/60 rounded-lg px-3 py-2 text-center font-digital font-bold text-sm text-amber-300 w-48">
+                <button type="button" onclick="copyVoucherCode()" class="px-3 py-2 rounded-lg bg-amber-400 text-[#051129] font-extrabold text-xs cursor-pointer">SALIN</button>
+            </div>
+            <div id="copyFeedback" class="text-xs font-bold text-emerald-300 h-4 mb-2"></div>
+            <div id="syncFeedback" class="text-xs font-semibold text-sky-300 mb-3">Klik KLAIM untuk mencatat bonus dan mengirim notifikasi.</div>
+
+            <button id="claimConfirmBtn" type="button" onclick="confirmClaimBonus()"
+                class="cb-btn-primary w-full py-3 rounded-xl font-extrabold text-sm uppercase tracking-wider cursor-pointer mb-2.5">
+                KLAIM
+            </button>
+
+            <div class="grid grid-cols-2 gap-2.5 mb-2.5">
+                <a href="https://click-lynk.com/LIVECHAT_CLICKBET88WL" target="_blank" rel="noopener noreferrer" class="cb-btn-livechat py-2.5 px-3 rounded-lg font-extrabold text-xs">Live Chat</a>
+                <a href="https://click-lynk.com/TELEGRAM_OFFICIAL_CLICKBET88" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-lg bg-sky-500 text-white font-extrabold text-xs flex items-center justify-center">Telegram Official</a>
+            </div>
+            <button type="button" onclick="closeWinModal()" class="w-full py-2 rounded-lg bg-[#0d265c] text-xs font-bold text-slate-200 cursor-pointer">Tutup</button>
+        </div>
     </div>
-  </div>
 
-  <script>
-    const API_CONFIG = {
-      TICKET_CHECK_URL: 'https://script.google.com/macros/s/REPLACE_WITH_DEPLOYMENT_ID/exec',
-      CLAIM_LOG_URL: 'https://script.google.com/macros/s/REPLACE_WITH_DEPLOYMENT_ID/exec'
-    };
+    <script>
+        const API_CONFIG = {
+            TICKET_CHECK_URL: 'https://script.google.com/macros/s/AKfycbyWmU4nFJH51AXP003ol0sUymk1ghuRfl9BKjxeL2yPc3GtXkeTKxb9SzyW3_poon6y/exec',
+            CLAIM_LOG_URL: 'https://script.google.com/macros/s/AKfycbyWmU4nFJH51AXP003ol0sUymk1ghuRfl9BKjxeL2yPc3GtXkeTKxb9SzyW3_poon6y/exec',
+            REQUEST_TIMEOUT_MS: 9000
+        };
 
-    const GIMMICK_WINNERS = [
-      { user: 'ri***88', prize: 'IDR 15,000' },
-      { user: 'dn***04', prize: 'IDR 14,620' },
-      { user: 'ak***91', prize: 'IDR 12,875' },
-      { user: 'mh***27', prize: 'IDR 15,000' },
-      { user: 'vw***63', prize: 'IDR 10,240' },
-      { user: 'sl***19', prize: 'IDR 14,620' },
-      { user: 'fd***52', prize: 'IDR 12,875' },
-      { user: 'yn***75', prize: 'IDR 15,000' }
-    ];
+        const LOCAL_EXCEL_TICKETS = {
+            'CB88MEMBER01': 3,
+            'TEST01': 2
+        };
 
-    const BONUS_POOL = [
-      { value: 5125, weight: 35 },
-      { value: 7365, weight: 25 },
-      { value: 8010, weight: 15 },
-      { value: 8546, weight: 12 },
-      { value: 8986, weight: 8 },
-      { value: 10240, weight: 3.5 },
-      { value: 12875, weight: 1.2 },
-      { value: 14620, weight: 0.25 },
-      { value: 15000, weight: 0.05 }
-    ];
+        const GIMMICK_WINNERS = [
+            { user: 'ri***88', prize: 'IDR 15,000' },
+            { user: 'dn***04', prize: 'IDR 14,620' },
+            { user: 'ak***91', prize: 'IDR 12,875' },
+            { user: 'mh***27', prize: 'IDR 15,000' },
+            { user: 'vw***63', prize: 'IDR 14,620' },
+            { user: 'sl***19', prize: 'IDR 12,875' },
+            { user: 'fd***52', prize: 'IDR 15,000' },
+            { user: 'yn***75', prize: 'IDR 14,620' }
+        ];
 
-    const state = {
-      userId: '',
-      tickets: 0,
-      soundOn: true,
-      spinning: false,
-      claiming: false,
-      pendingSpin: null,
-      history: []
-    };
+        const REEL_COUNT = 7;
+        const MAX_PRIZE = 15000;
+        const REEL_DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
-    const els = {
-      tickerTrack: document.getElementById('tickerTrack'),
-      userIdInput: document.getElementById('userIdInput'),
-      checkTicketBtn: document.getElementById('checkTicketBtn'),
-      statusText: document.getElementById('statusText'),
-      activeIdBadge: document.getElementById('activeIdBadge'),
-      machineIdLabel: document.getElementById('machineIdLabel'),
-      topTickets: document.getElementById('topTickets'),
-      soundToggle: document.getElementById('soundToggle'),
-      reelsContainer: document.getElementById('reelsContainer'),
-      spinBtn: document.getElementById('spinBtn'),
-      lastPrizeText: document.getElementById('lastPrizeText'),
-      historyList: document.getElementById('historyList'),
-      claimModal: document.getElementById('claimModal'),
-      closeModalBtn: document.getElementById('closeModalBtn'),
-      modalUserId: document.getElementById('modalUserId'),
-      modalBonus: document.getElementById('modalBonus'),
-      modalPayline: document.getElementById('modalPayline'),
-      modalTickets: document.getElementById('modalTickets'),
-      confirmClaimBtn: document.getElementById('confirmClaimBtn'),
-      voucherBox: document.getElementById('voucherBox'),
-      voucherCodeText: document.getElementById('voucherCodeText'),
-      copyVoucherBtn: document.getElementById('copyVoucherBtn')
-    };
-
-    function renderTicker() {
-      const items = [...GIMMICK_WINNERS, ...GIMMICK_WINNERS].map(
-        (w) => `<div class="ticker-item"><span class="tag">MENANG</span><strong>${w.user}</strong> baru saja meraih <strong>${w.prize}</strong></div>`
-      ).join('');
-      els.tickerTrack.innerHTML = items;
-    }
-
-    function renderReels(digits = [0, 0, 0, 0, 0, 0, 0]) {
-      els.reelsContainer.innerHTML = digits.map((d) => {
-        const prev = (d + 9) % 10;
-        const next = (d + 1) % 10;
-        return `
-          <div class="reel">
-            <div class="digit-prev">${prev}</div>
-            <div class="digit-main">${d}</div>
-            <div class="digit-next">${next}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function playTick(freq = 640) {
-      if (!state.soundOn) return;
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.value = freq;
-        gain.gain.value = 0.04;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.05);
-      } catch (_) {}
-    }
-
-    function pickWeightedBonus() {
-      const total = BONUS_POOL.reduce((acc, item) => acc + item.weight, 0);
-      let roll = Math.random() * total;
-      for (const item of BONUS_POOL) {
-        roll -= item.weight;
-        if (roll <= 0) return item.value;
-      }
-      return BONUS_POOL[0].value;
-    }
-
-    function setTicketUI(tickets) {
-      state.tickets = Math.max(0, Number(tickets || 0));
-      els.topTickets.textContent = state.tickets.toLocaleString('en-US');
-      els.spinBtn.disabled = state.spinning || !state.userId || state.tickets <= 0;
-    }
-
-    function renderHistory() {
-      if (!state.history.length) return;
-      els.historyList.innerHTML = state.history.slice(0, 8).map((row) => `
-        <div class="history-item">
-          <div>
-            <strong>${row.userId}</strong>
-            <div class="history-code">${row.voucherCode}</div>
-          </div>
-          <strong style="color: var(--gold);">IDR ${Number(row.bonusValue).toLocaleString('en-US')}</strong>
-          <span class="pill">${row.status}</span>
-        </div>
-      `).join('');
-    }
-
-    async function checkTickets() {
-      const userId = els.userIdInput.value.trim().toUpperCase();
-      if (!userId) {
-        els.statusText.textContent = 'Masukkan User ID terlebih dahulu.';
-        return;
-      }
-
-      state.userId = userId;
-      els.activeIdBadge.textContent = `ID: ${userId}`;
-      els.machineIdLabel.textContent = `ID: ${userId}`;
-      els.checkTicketBtn.disabled = true;
-      els.statusText.textContent = 'Memeriksa status tiket...';
-
-      try {
-        const url = `${API_CONFIG.TICKET_CHECK_URL}?user_id=${encodeURIComponent(userId)}`;
-        const res = await fetch(url);
-        const data = await res.json();
-
-        if (!data.ok) {
-          setTicketUI(0);
-          els.statusText.textContent = data.error || 'User ID tidak ditemukan.';
-          return;
+        function makePrize(value) {
+            const capped = Math.min(MAX_PRIZE, Math.max(5000, Number(value) || 5125));
+            const digits = String(capped).padStart(REEL_COUNT, '0').split('');
+            return { value: capped, formatted: `IDR ${capped.toLocaleString('en-US')}`, digits };
         }
 
-        setTicketUI(data.tickets);
-        els.statusText.textContent =
-          data.tickets > 0
-            ? `Status: ${userId} aktif (${data.tickets.toLocaleString('en-US')} tiket).`
-            : `Status: ${userId} tidak memiliki tiket aktif.`;
-      } catch (err) {
-        els.statusText.textContent = 'Gagal memeriksa tiket. Silakan coba lagi.';
-      } finally {
-        els.checkTicketBtn.disabled = false;
-      }
-    }
+        const BONUS_POOL = [
+            makePrize(5125), makePrize(7365), makePrize(8010),
+            makePrize(8546), makePrize(8986), makePrize(10240),
+            makePrize(12875), makePrize(14620), makePrize(15000)
+        ];
 
-    function startSpin() {
-      if (state.spinning || !state.userId || state.tickets <= 0) return;
+        let verifiedUserId = '';
+        let remainingChances = 0;
+        let isSpinning = false;
+        let isClaiming = false;
+        let pendingClaim = null;
+        let soundEnabled = true;
+        let audioReady = false;
+        let tickSynth = null;
+        let winSynth = null;
+        let bulbStep = 0;
+        let fxLoopActive = false;
+        const sessionHistory = [];
+        const particles = [];
 
-      state.spinning = true;
-      els.spinBtn.disabled = true;
-      els.statusText.textContent = 'Sedang memutar payline...';
+        document.getElementById('memberIdInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') checkMemberTickets();
+        });
 
-      const bonusValue = pickWeightedBonus();
-      const digits = String(bonusValue).padStart(7, '0').split('').map(Number);
-      const nextTickets = Math.max(0, state.tickets - 1);
-      const voucherCode = 'CB88-' + Math.floor(1000 + Math.random() * 9000);
-
-      let ticks = 0;
-      const interval = setInterval(() => {
-        ticks += 1;
-        const temp = digits.map((target, idx) =>
-          ticks > 12 + idx * 3 ? target : Math.floor(Math.random() * 10)
-        );
-        renderReels(temp);
-        playTick(560 + (ticks % 4) * 70);
-
-        if (ticks >= 32) {
-          clearInterval(interval);
-          renderReels(digits);
-          playTick(920);
-
-          state.spinning = false;
-          state.pendingSpin = {
-            userId: state.userId,
-            bonusValue,
-            payline: digits.join('-'),
-            remainingTickets: nextTickets,
-            voucherCode
-          };
-
-          els.lastPrizeText.textContent = `IDR ${bonusValue.toLocaleString('en-US')}`;
-          els.statusText.textContent = 'Spin selesai. Silakan klik KLAIM pada jendela konfirmasi.';
-
-          els.modalUserId.textContent = state.userId;
-          els.modalBonus.textContent = `IDR ${bonusValue.toLocaleString('en-US')}`;
-          els.modalPayline.textContent = digits.join('-');
-          els.modalTickets.textContent = nextTickets.toLocaleString('en-US');
-          els.voucherCodeText.textContent = voucherCode;
-          els.voucherBox.classList.remove('show');
-          els.confirmClaimBtn.disabled = false;
-          els.confirmClaimBtn.textContent = 'KLAIM';
-          els.claimModal.classList.add('open');
+        function renderTicker() {
+            const track = document.getElementById('tickerTrack');
+            const items = [...GIMMICK_WINNERS, ...GIMMICK_WINNERS].map((w) =>
+                `<div class="flex items-center gap-1.5 text-slate-200">
+                    <span class="px-1.5 py-0.5 rounded bg-red-600/80 text-white text-[10px] font-extrabold uppercase">Claim</span>
+                    <span class="font-digital text-amber-300 font-bold">${w.user}</span>
+                    <span>meraih</span>
+                    <span class="font-digital text-emerald-300 font-bold">${w.prize}</span>
+                </div>`
+            ).join('');
+            track.innerHTML = items;
         }
-      }, 65);
-    }
 
-    async function confirmClaim() {
-      if (!state.pendingSpin || state.claiming) return;
+        function renderBulbs() {
+            const row = document.getElementById('topBulbsRow');
+            row.innerHTML = '';
+            for (let i = 0; i < 16; i++) {
+                const b = document.createElement('div');
+                b.className = 'bulb';
+                row.appendChild(b);
+            }
+            setInterval(() => {
+                const bulbs = row.children;
+                for (let i = 0; i < bulbs.length; i++) {
+                    const active = (i + bulbStep) % 4 === 0;
+                    const alt = (i + bulbStep) % 8 === 0;
+                    bulbs[i].className = `bulb ${active ? (alt ? 'is-red' : 'is-gold') : ''}`;
+                }
+                bulbStep = (bulbStep + 1) % 8;
+            }, 180);
+        }
 
-      state.claiming = true;
-      els.confirmClaimBtn.disabled = true;
-      els.confirmClaimBtn.textContent = 'MEMPROSES KLAIM...';
+        function renderReelColumn(colIdx, centerDigit) {
+            const strip = document.getElementById(`reel-strip-${colIdx}`);
+            const prev = REEL_DIGITS[(Number(centerDigit) + 9) % 10];
+            const next = REEL_DIGITS[(Number(centerDigit) + 1) % 10];
+            strip.innerHTML = `
+                <div class="digit-tile opacity-55">${prev}</div>
+                <div class="digit-tile center-highlight">${centerDigit}</div>
+                <div class="digit-tile opacity-55">${next}</div>
+            `;
+        }
 
-      const spinData = state.pendingSpin;
+        function initReels() {
+            BONUS_POOL[5].digits.forEach((d, i) => renderReelColumn(i, d));
+        }
 
-      try {
-        await fetch(API_CONFIG.CLAIM_LOG_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            user_id: spinData.userId,
-            voucher_code: spinData.voucherCode,
-            bonus_value: spinData.bonusValue,
-            payline: spinData.payline
-          })
-        });
+        async function ensureAudio() {
+            if (!soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (Tone.context.state !== 'running') await Tone.start();
+                if (!audioReady) {
+                    tickSynth = new Tone.Synth({ oscillator: { type: 'triangle' }, envelope: { attack: 0.002, decay: 0.03, sustain: 0, release: 0.03 } }).toDestination();
+                    tickSynth.volume.value = -14;
+                    winSynth = new Tone.PolySynth(Tone.Synth, { oscillator: { type: 'triangle' }, envelope: { attack: 0.02, decay: 0.14, sustain: 0.2, release: 0.38 } }).toDestination();
+                    winSynth.volume.value = -8;
+                    audioReady = true;
+                }
+            } catch (_) {}
+        }
 
-        setTicketUI(spinData.remainingTickets);
-        els.voucherBox.classList.add('show');
-        els.confirmClaimBtn.textContent = 'TERKLAIM';
-        els.statusText.textContent = `Klaim berhasil untuk ${spinData.userId}. Kode: ${spinData.voucherCode}`;
+        function playTick() { if (soundEnabled && audioReady && tickSynth) tickSynth.triggerAttackRelease('C6', '32n'); }
+        function playStop() { if (soundEnabled && audioReady && tickSynth) tickSynth.triggerAttackRelease('G5', '16n'); }
+        function playWinSound() { if (soundEnabled && audioReady && winSynth) winSynth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '8n'); }
 
-        state.history.unshift({
-          userId: spinData.userId,
-          voucherCode: spinData.voucherCode,
-          bonusValue: spinData.bonusValue,
-          status: 'DIKLAIM'
-        });
-        renderHistory();
-      } catch (err) {
-        els.confirmClaimBtn.disabled = false;
-        els.confirmClaimBtn.textContent = 'COBA KLAIM LAGI';
-        els.statusText.textContent = 'Gagal mengirim klaim. Silakan coba lagi.';
-      } finally {
-        state.claiming = false;
-      }
-    }
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? 'Suara: ON' : 'Suara: OFF';
+        }
 
-    els.soundToggle.addEventListener('click', () => {
-      state.soundOn = !state.soundOn;
-      els.soundToggle.textContent = `Suara: ${state.soundOn ? 'ON' : 'OFF'}`;
-    });
+        function syncCanvasSize() {
+            const canvas = document.getElementById('fxCanvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', syncCanvasSize);
 
-    els.checkTicketBtn.addEventListener('click', checkTickets);
-    els.userIdInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') checkTickets();
-    });
-    els.spinBtn.addEventListener('click', startSpin);
-    els.confirmClaimBtn.addEventListener('click', confirmClaim);
+        function spawnConfettiBurst() {
+            syncCanvasSize();
+            const canvas = document.getElementById('fxCanvas');
+            const ctx = canvas.getContext('2d');
+            const colors = ['#fde047', '#ff3344', '#34d399', '#f8fafc'];
+            for (let i = 0; i < 65; i++) {
+                particles.push({
+                    x: canvas.width * 0.5 + (Math.random() - 0.5) * 260,
+                    y: canvas.height * 0.42,
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: -3 - Math.random() * 6,
+                    size: 4 + Math.random() * 5,
+                    color: colors[i % colors.length],
+                    life: 1
+                });
+            }
+            if (fxLoopActive) return;
+            fxLoopActive = true;
+            const draw = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.22;
+                    p.life -= 0.018;
+                    if (p.life <= 0) { particles.splice(i, 1); continue; }
+                    ctx.globalAlpha = Math.max(0, p.life);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.size, p.size * 0.7);
+                }
+                ctx.globalAlpha = 1;
+                if (particles.length > 0) {
+                    requestAnimationFrame(draw);
+                } else {
+                    fxLoopActive = false;
+                }
+            };
+            requestAnimationFrame(draw);
+        }
 
-    els.copyVoucherBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(els.voucherCodeText.textContent);
-        els.copyVoucherBtn.textContent = 'Tersalin';
-      } catch (_) {}
-    });
+        async function fetchWithTimeout(url, options = {}) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), API_CONFIG.REQUEST_TIMEOUT_MS);
+            try {
+                return await fetch(url, { ...options, signal: controller.signal });
+            } finally {
+                clearTimeout(timer);
+            }
+        }
 
-    els.closeModalBtn.addEventListener('click', () => {
-      els.claimModal.classList.remove('open');
-    });
+        async function checkMemberTickets() {
+            const rawId = document.getElementById('memberIdInput').value.trim().toUpperCase();
+            if (!rawId) {
+                document.getElementById('memberStatusText').textContent = 'Status: User ID wajib diisi.';
+                return;
+            }
 
-    renderTicker();
-    renderReels();
-  </script>
+            const btn = document.getElementById('checkTicketBtn');
+            btn.disabled = true;
+            btn.textContent = 'MENCEK...';
+
+            try {
+                let tickets = 0;
+                if (API_CONFIG.TICKET_CHECK_URL) {
+                    const sep = API_CONFIG.TICKET_CHECK_URL.includes('?') ? '&' : '?';
+                    const res = await fetchWithTimeout(`${API_CONFIG.TICKET_CHECK_URL}${sep}action=tickets&user_id=${encodeURIComponent(rawId)}`);
+                    const data = await res.json();
+                    tickets = Number(data.tickets || 0);
+                } else {
+                    tickets = Number(LOCAL_EXCEL_TICKETS[rawId] || 0);
+                }
+
+                verifiedUserId = rawId;
+                remainingChances = Math.max(0, tickets);
+                document.getElementById('spinCountDisplay').textContent = remainingChances;
+                document.getElementById('activeIdPill').textContent = `ID: ${verifiedUserId}`;
+
+                if (remainingChances > 0) {
+                    document.getElementById('memberStatusText').textContent = `Status: ${verifiedUserId} aktif (${remainingChances} tiket).`;
+                    document.getElementById('spinButton').disabled = false;
+                    document.getElementById('statusMessage').innerHTML = `Siap spin untuk <span class="text-amber-300 font-extrabold">${verifiedUserId}</span>.`;
+                } else {
+                    document.getElementById('memberStatusText').textContent = `Status: ${verifiedUserId} tidak memiliki sisa tiket.`;
+                    document.getElementById('spinButton').disabled = true;
+                }
+            } catch (_) {
+                document.getElementById('memberStatusText').textContent = 'Status: Gagal memeriksa tiket. Silakan coba lagi.';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Cek Tiket';
+            }
+        }
+
+        async function recordSpinAndNotifyLark(payload) {
+            if (!API_CONFIG.CLAIM_LOG_URL) {
+                return { ok: true, prize: null, lark_sent: false, mode: 'local' };
+            }
+            try {
+                const res = await fetchWithTimeout(API_CONFIG.CLAIM_LOG_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (typeof data.remaining_tickets === 'number') {
+                    remainingChances = data.remaining_tickets;
+                    document.getElementById('spinCountDisplay').textContent = remainingChances;
+                }
+                return data;
+            } catch (_) {
+                return { ok: false, prize: null, lark_sent: false };
+            }
+        }
+
+        function pushHistory(entry) {
+            sessionHistory.unshift(entry);
+            if (sessionHistory.length > 5) sessionHistory.pop();
+            const list = document.getElementById('sessionHistoryList');
+            list.innerHTML = sessionHistory.map((item) =>
+                `<li class="flex items-center justify-between rounded bg-[#030917] px-2.5 py-1.5 border border-slate-700/60">
+                    <span class="font-digital text-sky-300">${item.userId}</span>
+                    <span class="font-bold text-amber-300">${item.formatted}</span>
+                    <span class="text-slate-400">${item.voucher}</span>
+                </li>`
+            ).join('');
+        }
+
+        async function startLuckySpin() {
+            if (isSpinning || !verifiedUserId || remainingChances <= 0) return;
+            await ensureAudio();
+
+            isSpinning = true;
+            document.getElementById('spinButton').disabled = true;
+            document.getElementById('spinBtnText').textContent = 'MENGACAK...';
+
+            const voucher = `CB88-${Math.floor(1000 + Math.random() * 9000)}`;
+            const localPrize = BONUS_POOL[Math.floor(Math.random() * BONUS_POOL.length)];
+            const intervals = [];
+
+            for (let col = 0; col < REEL_COUNT; col++) {
+                const colEl = document.getElementById(`reel-col-${col}`);
+                colEl.classList.add('reel-spinning');
+                intervals[col] = setInterval(() => {
+                    renderReelColumn(col, REEL_DIGITS[Math.floor(Math.random() * 10)]);
+                    if (col === 0) playTick();
+                }, 55);
+            }
+
+            const payload = {
+                user_id: verifiedUserId,
+                voucher_code: voucher,
+                bonus_value: localPrize.value,
+                bonus_formatted: localPrize.formatted,
+                payline: localPrize.digits.join('-'),
+                timestamp: new Date().toISOString()
+            };
+
+            const serverData = await recordSpinAndNotifyLark(payload);
+            const finalPrize = serverData && serverData.prize && serverData.prize.value
+                ? makePrize(serverData.prize.value)
+                : localPrize;
+
+            for (let col = 0; col < REEL_COUNT; col++) {
+                await new Promise((r) => setTimeout(r, 260 + col * 115));
+                clearInterval(intervals[col]);
+                const colEl = document.getElementById(`reel-col-${col}`);
+                colEl.classList.remove('reel-spinning');
+                renderReelColumn(col, finalPrize.digits[col]);
+                colEl.classList.remove('reel-landed');
+                void colEl.offsetWidth;
+                colEl.classList.add('reel-landed');
+                playStop();
+            }
+
+            if (!API_CONFIG.CLAIM_LOG_URL) {
+                remainingChances = Math.max(0, remainingChances - 1);
+                document.getElementById('spinCountDisplay').textContent = remainingChances;
+            }
+
+            const finalVoucher = (serverData && serverData.voucher_code) || voucher;
+            pendingClaim = {
+                user_id: verifiedUserId,
+                voucher_code: finalVoucher,
+                bonus_value: finalPrize.value,
+                bonus_formatted: finalPrize.formatted,
+                payline: finalPrize.digits.join('-'),
+                serverData
+            };
+
+            document.getElementById('liveJackpotText').textContent = finalPrize.formatted;
+            document.getElementById('statusMessage').innerHTML =
+                `ID <span class="text-amber-300 font-extrabold">${verifiedUserId}</span> — Bonus <span class="text-emerald-300 font-extrabold">${finalPrize.formatted}</span> (Klik KLAIM di pop-up)`;
+            document.getElementById('voucherCodeInput').value = finalVoucher;
+
+            openWinModal('SPIN HOKI NATARU', finalPrize.formatted, `PAYLINE: ${finalPrize.digits.join(' - ')}`);
+            spawnConfettiBurst();
+
+            isSpinning = false;
+            document.getElementById('spinButton').disabled = remainingChances <= 0;
+            document.getElementById('spinBtnText').textContent = 'SPIN SEKARANG';
+        }
+
+        function openWinModal(source, amount, combo) {
+            document.getElementById('modalGameSource').textContent = source;
+            document.getElementById('modalPrizeAmount').textContent = amount;
+            document.getElementById('modalComboDigits').textContent = combo;
+            document.getElementById('copyFeedback').textContent = '';
+
+            const claimBtn = document.getElementById('claimConfirmBtn');
+            claimBtn.disabled = false;
+            claimBtn.textContent = 'KLAIM';
+
+            const alreadySynced = pendingClaim && pendingClaim.serverData && pendingClaim.serverData.ok;
+            document.getElementById('syncFeedback').textContent = alreadySynced
+                ? (pendingClaim.serverData.lark_sent
+                    ? 'Bonus tercatat & notifikasi terkirim. Klik KLAIM untuk konfirmasi.'
+                    : 'Bonus tercatat. Klik KLAIM untuk konfirmasi.')
+                : 'Klik KLAIM untuk mencatat bonus dan mengirim notifikasi.';
+
+            const modal = document.getElementById('winModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            playWinSound();
+        }
+
+        async function confirmClaimBonus() {
+            if (!pendingClaim || isClaiming) return;
+            isClaiming = true;
+
+            const claimBtn = document.getElementById('claimConfirmBtn');
+            claimBtn.disabled = true;
+            claimBtn.textContent = 'MEMPROSES...';
+
+            const alreadySynced = pendingClaim.serverData && pendingClaim.serverData.ok;
+            const result = alreadySynced
+                ? pendingClaim.serverData
+                : await recordSpinAndNotifyLark({
+                    user_id: pendingClaim.user_id,
+                    voucher_code: pendingClaim.voucher_code,
+                    bonus_value: pendingClaim.bonus_value,
+                    bonus_formatted: pendingClaim.bonus_formatted,
+                    payline: pendingClaim.payline,
+                    action: 'claim',
+                    timestamp: new Date().toISOString()
+                });
+
+            pushHistory({
+                userId: pendingClaim.user_id,
+                formatted: pendingClaim.bonus_formatted,
+                voucher: pendingClaim.voucher_code
+            });
+
+            document.getElementById('claimStateBadge').textContent = 'Terklaim';
+            document.getElementById('syncFeedback').textContent = result && result.lark_sent
+                ? 'Klaim berhasil & notifikasi Lark terkirim.'
+                : 'Klaim berhasil dicatat.';
+            claimBtn.textContent = 'TERKLAIM';
+            isClaiming = false;
+        }
+
+        function closeWinModal() {
+            const modal = document.getElementById('winModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function copyVoucherCode() {
+            const input = document.getElementById('voucherCodeInput');
+            const feedback = document.getElementById('copyFeedback');
+            try {
+                await navigator.clipboard.writeText(input.value);
+            } catch (_) {
+                input.select();
+                document.execCommand('copy');
+            }
+            feedback.textContent = 'Kode voucher berhasil disalin.';
+        }
+
+        renderTicker();
+        renderBulbs();
+        initReels();
+    </script>
 </body>
 </html>
