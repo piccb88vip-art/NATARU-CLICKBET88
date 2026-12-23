@@ -342,7 +342,7 @@
         </section>
 
         <section class="rounded-xl bg-[#051029]/95 border border-amber-400/40 p-4 mt-5">
-            <h2 class="font-extrabold text-xs sm:text-sm text-amber-300 uppercase tracking-wide mb-2.5">T&amp;C Singkat</h2>
+            <h2 class="font-extrabold text-xs sm:text-sm text-amber-300 uppercase tracking-wide mb-2.5">T&amp;C</h2>
             <ul class="space-y-2 text-xs text-slate-300 leading-relaxed list-disc pl-4">
                 <li>1 tiket = 1 spin &amp; 1 kode voucher.</li>
                 <li>Wajib klik <span class="text-amber-300 font-semibold">KLAIM</span> di pop-up untuk kirim ke admin.</li>
@@ -812,7 +812,7 @@
 
                 document.getElementById('liveJackpotText').textContent = finalPrize.formatted;
                 document.getElementById('statusMessage').innerHTML =
-                    `ID <span class="text-amber-300 font-extrabold">${verifiedUserId}</span> — Bonus <span class="text-emerald-300 font-extrabold">${finalPrize.formatted}</span> (Klik KLAIM di pop-up)`;
+                    `ID <span class="text-amber-300 font-extrabold">${verifiedUserId}</span> — BONUS <span class="text-emerald-300 font-extrabold">${finalPrize.formatted}</span> (TERAKHIR YANG DIDAPATKAN)`;
                 document.getElementById('voucherCodeInput').value = finalVoucher;
 
                 openWinModal('SPIN HOKI NATARU', finalPrize.formatted, `PAYLINE: ${finalPrize.digits.join(' - ')}`);
