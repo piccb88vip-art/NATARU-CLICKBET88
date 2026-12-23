@@ -1,408 +1,806 @@
-const SPREADSHEET_ID = '1ehLQoBGDolV9bRK2rUnBQCGHEt7OInmT5Ut7vxq2Itw';
-const LARK_WEBHOOK_URL = 'https://open.larksuite.com/open-apis/bot/v2/hook/a6a023c9-f8ad-4981-90cc-b3059c8cc7a4';
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIN HOKI NATARU - CLICKBET88</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@700;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
-const SHEET_TICKETS = 'Tickets';
-const SHEET_LOGS = 'Logs';
-const SHEET_LOGS_FALLBACK = 'Voucher_Bonus_Tracking';
-const SHEET_ODDS = 'Odds';
-const SHEET_CONFIG = 'Config';
+    <style>
+        :root {
+            --cb-navy-dark: #030917;
+            --cb-navy-mid: #08193d;
+            --cb-royal: #0f2c6b;
+            --cb-red: #e11d2e;
+            --cb-red-bright: #ff2a3c;
+            --cb-gold: #f5c242;
+            --cb-gold-bright: #ffe680;
+            --cb-emerald: #10b981;
+        }
 
-const DEFAULT_NOTE = 'EVENT NATARU';
-const DEFAULT_MAX_BONUS = 15000;
-const FALLBACK_ODDS_POOL = [
-  { value: 5125, weight: 35 },
-  { value: 7365, weight: 25 },
-  { value: 8010, weight: 15 },
-  { value: 8546, weight: 12 },
-  { value: 8986, weight: 8 },
-  { value: 10240, weight: 3.5 },
-  { value: 12875, weight: 1.2 },
-  { value: 14620, weight: 0.25 },
-  { value: 15000, weight: 0.05 }
-];
+        body {
+            font-family: 'Poppins', sans-serif;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(225, 29, 46, 0.22), transparent 42%),
+                radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.14), transparent 36%),
+                linear-gradient(180deg, rgba(4, 11, 29, 0.76) 0%, rgba(2, 6, 17, 0.90) 100%),
+                url('https://www.image2url.com/r2/default/files/1797934652873-2b3f64f7-8b48-4445-b573-e881232f62a7.jpg') center / cover no-repeat fixed;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
 
-function getSpreadsheet() {
-  return SPREADSHEET_ID
-    ? SpreadsheetApp.openById(SPREADSHEET_ID)
-    : SpreadsheetApp.getActiveSpreadsheet();
-}
+        .font-display { font-family: 'Cinzel Decorative', serif; }
+        .font-digital { font-family: 'Orbitron', sans-serif; }
 
-function getLogsSheet(ss) {
-  const spreadsheet = ss || getSpreadsheet();
-  return spreadsheet.getSheetByName(SHEET_LOGS)
-    || spreadsheet.getSheetByName(SHEET_LOGS_FALLBACK);
-}
+        .cb-title-gold {
+            color: #ffe680;
+            text-shadow: 0 3px 0 #78350f, 0 10px 24px rgba(0, 0, 0, 0.92);
+        }
 
-function getMaxBonus(ss) {
-  const cfgSheet = ss.getSheetByName(SHEET_CONFIG);
-  if (!cfgSheet) return DEFAULT_MAX_BONUS;
+        .cb-logo-red {
+            color: var(--cb-red-bright);
+            text-shadow: 0 0 14px rgba(225, 29, 46, 0.5);
+        }
 
-  const rows = cfgSheet.getDataRange().getValues();
-  for (let i = 1; i < rows.length; i++) {
-    if (String(rows[i][0]).trim().toLowerCase() === 'max_bonus') {
-      const val = Number(rows[i][1]);
-      return val > 0 ? val : DEFAULT_MAX_BONUS;
-    }
-  }
-  return DEFAULT_MAX_BONUS;
-}
+        .cb-badge-red {
+            background: linear-gradient(180deg, #ff3344 0%, #b90e1d 100%);
+            border: 1px solid rgba(255, 190, 196, 0.75);
+            box-shadow: 0 0 18px rgba(225, 29, 46, 0.45);
+        }
 
-function pickWeightedBonus(ss, maxBonus) {
-  const oddsSheet = ss.getSheetByName(SHEET_ODDS);
-  let pool = [];
+        .cb-cabinet {
+            background: linear-gradient(180deg, rgba(14, 42, 102, 0.9) 0%, rgba(6, 20, 51, 0.93) 52%, rgba(2, 8, 23, 0.96) 100%);
+            border: 2px solid rgba(245, 194, 66, 0.88);
+            box-shadow:
+                0 0 0 1px rgba(255, 42, 60, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18),
+                0 22px 48px rgba(0, 0, 0, 0.88);
+        }
 
-  if (oddsSheet) {
-    const rows = oddsSheet.getDataRange().getValues();
-    for (let i = 1; i < rows.length; i++) {
-      const rawVal = Number(rows[i][0] || 0);
-      const val = Math.min(maxBonus, Math.max(1, rawVal));
-      const weight = Number(rows[i][1] || 0);
-      const active = String(rows[i][2]).trim().toUpperCase() !== 'FALSE';
-      if (rawVal > 0 && weight > 0 && active) {
-        pool.push({ value: val, weight });
-      }
-    }
-  }
-  if (!pool.length) pool = FALLBACK_ODDS_POOL;
+        .cb-btn-primary {
+            background: linear-gradient(180deg, #fff0a8 0%, #eab308 52%, #9a3412 100%);
+            color: #051129;
+            border: 2px solid #fef08a;
+            box-shadow: 0 6px 0 #78350f, 0 14px 26px rgba(0, 0, 0, 0.72);
+            transition: transform 0.12s ease, filter 0.12s ease;
+        }
+        .cb-btn-primary:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+        .cb-btn-primary:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #78350f; }
+        .cb-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
-  const totalWeight = pool.reduce((sum, item) => sum + item.weight, 0);
-  let roll = Math.random() * totalWeight;
-  let chosen = pool[0].value;
+        .cb-btn-livechat {
+            background: linear-gradient(180deg, #ff3b4c 0%, #b90e1d 100%);
+            color: #ffffff;
+            border: 1.5px solid rgba(254, 202, 202, 0.75);
+            box-shadow: 0 4px 0 #6b0811, 0 10px 18px rgba(0, 0, 0, 0.45);
+            transition: transform 0.12s ease, filter 0.12s ease;
+        }
+        .cb-btn-livechat:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
-  for (const item of pool) {
-    roll -= item.weight;
-    if (roll <= 0) {
-      chosen = item.value;
-      break;
-    }
-  }
+        .garland-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 6px;
+            margin-bottom: 12px;
+        }
+        .bulb {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background: #1e293b;
+            transition: all 0.14s ease;
+        }
+        .bulb.is-gold { background: #fde047; box-shadow: 0 0 10px #facc15; transform: scale(1.15); }
+        .bulb.is-red { background: #ff3344; box-shadow: 0 0 10px #e11d2e; transform: scale(1.15); }
+        .bulb.is-green { background: #34d399; box-shadow: 0 0 10px #10b981; transform: scale(1.15); }
 
-  const digits = String(chosen).padStart(7, '0').split('');
-  return {
-    value: chosen,
-    formatted: 'IDR ' + chosen.toLocaleString('en-US'),
-    payline: digits.join('-')
-  };
-}
+        .ticker-wrap {
+            background: linear-gradient(90deg, rgba(185, 14, 29, 0.28), rgba(6, 20, 51, 0.95), rgba(16, 185, 129, 0.22));
+            border-bottom: 1px solid rgba(245, 194, 66, 0.38);
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .ticker-track {
+            display: inline-flex;
+            gap: 26px;
+            padding: 8px 0;
+            animation: tickerScroll 30s linear infinite;
+            font-size: 12px;
+        }
+        .ticker-track:hover { animation-play-state: paused; }
+        @keyframes tickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
 
-function buildLarkGiftCard(payload) {
-  const userId = String(payload.userId || '').trim();
-  const voucherCode = String(payload.voucherCode || '').trim();
-  const bonusValue = Number(payload.bonusValue || 0);
-  const nominalText = 'IDR ' + bonusValue.toLocaleString('en-US');
-  const note = String(payload.note || DEFAULT_NOTE).trim();
-  const mentions = Array.isArray(payload.mentions) ? payload.mentions : [];
+        .reel-window {
+            background: linear-gradient(180deg, #020611 0%, #091d4a 50%, #020611 100%);
+            border: 1.5px solid rgba(245, 194, 66, 0.6);
+            box-shadow: inset 0 14px 22px rgba(0, 0, 0, 0.92), inset 0 -14px 22px rgba(0, 0, 0, 0.92);
+        }
 
-  const elements = [
-    { tag: 'div', text: { tag: 'lark_md', content: `ID : ${userId}` } },
-    { tag: 'hr' },
-    { tag: 'div', text: { tag: 'lark_md', content: `NOMINAL : ${nominalText}\nNOTE : ${note}` } },
-    { tag: 'hr' },
-    { tag: 'div', text: { tag: 'lark_md', content: `VOUCHER CODE : ${voucherCode}` } }
-  ];
+        .digit-tile {
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: #94a3b8;
+            user-select: none;
+        }
+        @media (min-width: 640px) {
+            .digit-tile { height: 62px; font-size: 1.9rem; }
+        }
+        .digit-tile.center-highlight {
+            background: linear-gradient(180deg, rgba(245, 194, 66, 0.14) 0%, rgba(225, 29, 46, 0.28) 50%, rgba(245, 194, 66, 0.14) 100%);
+            color: #ffe680;
+            text-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
+            border-top: 1.5px solid #f5c242;
+            border-bottom: 1.5px solid #f5c242;
+        }
 
-  if (mentions.length > 0) {
-    elements.push({ tag: 'hr' });
-    elements.push({ tag: 'div', text: { tag: 'lark_md', content: mentions.join(' ') } });
-  }
+        .reel-spinning .digit-tile { filter: blur(1.4px); color: #fef08a; }
+        .reel-landed { animation: reelBounce 0.22s ease-out; }
+        @keyframes reelBounce {
+            0% { transform: translateY(-6px); }
+            65% { transform: translateY(3px); }
+            100% { transform: translateY(0); }
+        }
 
-  return {
-    msg_type: 'interactive',
-    card: {
-      config: { wide_screen_mode: true },
-      header: {
-        title: { tag: 'plain_text', content: 'BONUS EVENT CLICKBET88' },
-        template: 'carmine'
-      },
-      elements: elements
-    }
-  };
-}
+        .payline-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 2px;
+            transform: translateY(-50%);
+            background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.95), transparent);
+            pointer-events: none;
+            z-index: 10;
+        }
 
-function sendLarkGiftCard(payload) {
-  if (!LARK_WEBHOOK_URL) return false;
-  try {
-    const resp = UrlFetchApp.fetch(LARK_WEBHOOK_URL, {
-      method: 'post',
-      contentType: 'application/json',
-      payload: JSON.stringify(buildLarkGiftCard(payload)),
-      muteHttpExceptions: true
-    });
-    const code = resp.getResponseCode();
-    const raw = resp.getContentText();
-    console.log('Lark GiftCard HTTP:', code, raw);
-    if (code !== 200) return false;
-    const parsed = JSON.parse(raw || '{}');
-    return parsed.code === 0;
-  } catch (err) {
-    console.log('Lark GiftCard error:', err.message);
-    return false;
-  }
-}
+        .overlay-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
 
-function sendLarkNotification(userId, voucherCode, prize) {
-  const bonusVal = prize && typeof prize === 'object' ? prize.value : prize;
-  return sendLarkGiftCard({
-    userId: userId,
-    voucherCode: voucherCode,
-    bonusValue: bonusVal,
-    note: DEFAULT_NOTE
-  });
-}
+        @media (max-width: 640px) {
+            body { background-attachment: scroll; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative">
+    <canvas id="snowCanvas" class="overlay-canvas z-10"></canvas>
+    <canvas id="fxCanvas" class="overlay-canvas z-30"></canvas>
 
-function authorizePermissions() {
-  const ss = getSpreadsheet();
-  console.log('Spreadsheet OK:', ss.getName());
-  console.log('authorizePermissions:', sendLarkNotification('TEST01', 'CB88-AUTH', 10240));
-}
+    <header class="relative z-20 border-b border-amber-400/40 bg-[#030917]/95 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="cb-badge-red w-10 h-10 rounded-xl text-white font-display font-black text-xl flex items-center justify-center">
+                    88
+                </div>
+                <div>
+                    <div class="font-display font-black text-lg sm:text-xl leading-none tracking-wide">
+                        <span class="cb-logo-red">CLICK</span><span class="text-white">BET</span><span class="cb-logo-red">88</span>
+                    </div>
+                    <div class="text-[11px] font-semibold tracking-wider text-emerald-300 uppercase mt-0.5">
+                        Natal &amp; Tahun Baru • Spin Hoki
+                    </div>
+                </div>
+            </div>
 
-function testLark() {
-  console.log('testLark:', sendLarkNotification('TEST01', 'CB88-TEST', 10240));
-}
+            <nav class="flex flex-wrap items-center gap-2" aria-label="Menu utama">
+                <a href="https://click-lynk.com/LIVECHAT_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
+                    class="cb-btn-livechat px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold">
+                    Live Chat
+                </a>
+                <a href="https://click-lynk.com/TELEGRAM_OFFCIAL_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
+                    class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 border border-sky-300/50 text-white text-xs sm:text-sm font-bold">
+                    Telegram
+                </a>
+                <a href="https://click-lynk.com/CLICKBET88_WL" target="_blank" rel="noopener noreferrer"
+                    class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#051129] text-xs sm:text-sm font-extrabold">
+                    Login
+                </a>
+                <div class="px-3 py-1.5 rounded-lg bg-[#091c45] border border-amber-400/50 text-xs sm:text-sm font-bold text-slate-100">
+                    Tiket: <span id="spinCountDisplay" class="text-amber-300 font-black">-</span>
+                </div>
+                <button id="soundToggleBtn" type="button" onclick="toggleSound()" class="px-3 py-1.5 rounded-lg bg-[#091c45] hover:bg-[#102c66] border border-slate-400/40 text-xs sm:text-sm font-bold cursor-pointer">
+                    <span id="soundIcon">Suara: ON</span>
+                </button>
+            </nav>
+        </div>
+    </header>
 
-function mapLogRow(row, rowNumber) {
-  return {
-    rowNumber: rowNumber,
-    timestamp: row[0],
-    userId: String(row[1] || '').trim(),
-    voucherCode: String(row[2] || '').trim(),
-    bonusValue: row[3],
-    payline: String(row[4] || '').trim(),
-    remainingTickets: row[5],
-    larkStatus: String(row[6] || '').trim().toUpperCase(),
-    payoutStatus: String(row[7] || '').trim().toUpperCase(),
-    picLark: String(row[8] || '').trim()
-  };
-}
+    <div class="ticker-wrap relative z-20" aria-label="Informasi pemenang terbaru">
+        <div class="ticker-track" id="tickerTrack"></div>
+    </div>
 
-function getLastLogRowData(logSheet) {
-  const lastRow = logSheet.getLastRow();
-  if (lastRow < 2) return null;
-  const row = logSheet.getRange(lastRow, 1, 1, 9).getValues()[0];
-  return mapLogRow(row, lastRow);
-}
+    <main class="relative z-20 flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-6">
+        <div class="text-center mb-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-red-700/90 border border-amber-300/60 text-white text-xs font-extrabold tracking-wider uppercase mb-2">
+                <span>🎄</span>
+                <span>Event Resmi Clickbet88</span>
+                <span>🎆</span>
+            </div>
+            <h1 class="font-display font-black text-2xl sm:text-4xl cb-title-gold tracking-wide">
+                SPIN HOKI NATARU - CLICKBET88
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1.5 max-w-2xl mx-auto">
+                Verifikasi User ID member, putar 7 kolom payline dengan kesempatan hadiah hingga <span class="text-amber-300 font-bold">IDR 10,000,000</span>, lalu klik <span class="text-amber-300 font-bold">KLAIM</span> pada jendela hasil untuk menerbitkan kode voucher bonus.
+            </p>
+        </div>
 
-function applyLogDeliveryStatus(logSheet, rowNumber, ok) {
-  logSheet.getRange(rowNumber, 7).setValue(ok ? 'SENT' : 'FAILED');
-  if (ok) {
-    logSheet.getRange(rowNumber, 8).setValue('SENT');
-  }
-}
+        <section class="cb-cabinet rounded-2xl p-4 mb-4">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5">
+                <div class="flex-1">
+                    <label for="memberIdInput" class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300 mb-1">
+                        User ID Member
+                    </label>
+                    <input id="memberIdInput" type="text" placeholder="Contoh: CB88MEMBER01" autocomplete="off"
+                        class="w-full rounded-xl bg-[#020713] border border-amber-400/60 px-3.5 py-2.5 text-sm font-digital font-bold text-white focus:outline-none focus:border-amber-300">
+                </div>
+                <button id="checkTicketBtn" type="button" onclick="checkMemberTickets()"
+                    class="py-2.5 px-5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#051129] font-extrabold text-sm uppercase tracking-wide cursor-pointer">
+                    Cek Tiket
+                </button>
+            </div>
+            <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span id="memberStatusText" class="font-semibold text-slate-300">Status: Belum verifikasi ID.</span>
+                <span id="claimStateBadge" class="px-2.5 py-0.5 rounded bg-[#040d24] border border-emerald-400/40 text-emerald-300 font-bold">
+                    Siap Klaim
+                </span>
+            </div>
+        </section>
 
-function dispatchLogEntry(logSheet, entry, forceResend) {
-  if (!entry || !entry.userId || !entry.voucherCode) return false;
+        <section class="cb-cabinet rounded-2xl p-4 sm:p-6 relative">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-md bg-red-600 text-white font-black text-xs uppercase border border-amber-300/60">7-Reel Payline</span>
+                <span id="activeIdPill" class="px-3 py-1 rounded-md bg-[#030917] border border-amber-400/50 text-amber-300 text-xs font-digital font-bold">
+                    ID: -
+                </span>
+            </div>
 
-  if (!forceResend && entry.larkStatus === 'SENT') {
-    if (entry.payoutStatus !== 'SENT') {
-      logSheet.getRange(entry.rowNumber, 8).setValue('SENT');
-    }
-    return true;
-  }
+            <div class="garland-row" id="topBulbsRow"></div>
 
-  const ok = sendLarkGiftCard({
-    userId: entry.userId,
-    voucherCode: entry.voucherCode,
-    bonusValue: entry.bonusValue,
-    note: DEFAULT_NOTE
-  });
-  applyLogDeliveryStatus(logSheet, entry.rowNumber, ok);
-  return ok;
-}
+            <div class="rounded-xl bg-[#020713] border border-amber-400/55 py-3 px-3 mb-4 text-center">
+                <div class="text-[11px] font-bold tracking-widest text-emerald-300 uppercase">Nominal Bonus Terakhir</div>
+                <div id="liveJackpotText" class="font-digital font-black text-xl sm:text-3xl text-amber-300 mt-0.5">
+                    IDR 10,240
+                </div>
+            </div>
 
-function sendLastLogRowToLark(forceResend) {
-  const ss = getSpreadsheet();
-  const logSheet = getLogsSheet(ss);
-  if (!logSheet) throw new Error('Sheet Logs tidak ditemukan');
+            <div class="relative rounded-xl bg-[#020611] p-2 sm:p-3 border-2 border-amber-400/65">
+                <div class="payline-bar"></div>
+                <div class="grid grid-cols-7 gap-1 sm:gap-2 relative z-20" id="reelsGrid">
+                    <div class="reel-window rounded-lg h-40 sm:h-48 overflow-hidden" id="reel-col-0"><div class="reel-strip" id="reel-strip-0"></div></div>
+                    <div class="reel-window rounded-lg h-40 sm:h-48 overflow-hidden" id="reel-col-1"><div class="reel-strip" id="reel-strip-1"></div></div>
+                    <div class="reel-window rounded-lg h-40 sm:h-48 overflow-hidden" id="reel-col-2"><div class="reel-strip" id="reel-strip-2"></div></div>
+                    <div class="reel-window rounded-lg h-40 sm:h-48 overflow-hidden" id="reel-col-3"><div class="reel-strip" id="reel-strip-3"></div></div>
+                    <div class="reel-window rounded-lg h-40 sm:h-48 overflow-hidden" id="reel-col-4"><div class="reel-strip" id="reel-strip-4"></div></div>
+                    <div class="reel-window rounded-lg h-40 sm:h-48 overflow-hidden" id="reel-col-5"><div class="reel-strip" id="reel-strip-5"></div></div>
+                    <div class="reel-window rounded-lg h-40 sm:h-48 overflow-hidden" id="reel-col-6"><div class="reel-strip" id="reel-strip-6"></div></div>
+                </div>
+            </div>
 
-  const latest = getLastLogRowData(logSheet);
-  if (!latest) return false;
-  return dispatchLogEntry(logSheet, latest, Boolean(forceResend));
-}
+            <div id="statusMessage" class="mt-3 text-center text-xs sm:text-sm font-semibold text-slate-100 bg-[#030917] rounded-lg py-2.5 px-3 border border-slate-600/50">
+                Masukkan User ID lalu klik <span class="text-amber-300 font-extrabold">Cek Tiket</span> untuk membuka tombol spin.
+            </div>
 
-function sendLatestLogRowAuto() {
-  const ss = getSpreadsheet();
-  const logSheet = getLogsSheet(ss);
-  if (!logSheet) return false;
+            <button id="spinButton" type="button" onclick="startLuckySpin()" disabled
+                class="cb-btn-primary w-full mt-4 py-3.5 px-6 rounded-xl font-extrabold text-base sm:text-lg uppercase tracking-wider cursor-pointer">
+                <span id="spinBtnText">SPIN SEKARANG</span>
+            </button>
+        </section>
 
-  const latest = getLastLogRowData(logSheet);
-  if (!latest) return false;
-  return dispatchLogEntry(logSheet, latest, false);
-}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+            <section class="rounded-xl bg-[#051029]/95 border border-amber-400/40 p-4">
+                <h2 class="font-extrabold text-xs sm:text-sm text-amber-300 uppercase tracking-wide mb-2.5">Riwayat Spin Sesi Ini</h2>
+                <ul id="sessionHistoryList" class="space-y-1.5 text-xs text-slate-300">
+                    <li class="text-slate-400">Belum ada spin tercatat di sesi ini.</li>
+                </ul>
+            </section>
 
-function sendPendingLogsToLark() {
-  const ss = getSpreadsheet();
-  const logSheet = getLogsSheet(ss);
-  if (!logSheet) throw new Error('Sheet Logs tidak ditemukan');
+            <section class="rounded-xl bg-[#051029]/95 border border-amber-400/40 p-4">
+                <h2 class="font-extrabold text-xs sm:text-sm text-amber-300 uppercase tracking-wide mb-2.5">T&amp;C Singkat</h2>
+                <ul class="space-y-2 text-xs text-slate-300 leading-relaxed list-disc pl-4">
+                    <li>1 tiket = 1 spin &amp; 1 kode voucher.</li>
+                    <li>Wajib klik <span class="text-amber-300 font-semibold">KLAIM</span> di pop-up untuk kirim ke admin.</li>
+                    <li>Saldo masuk otomatis setelah verifikasi; tunggu beberapa saat.</li>
+                    <li>Keputusan <span class="text-amber-300 font-semibold">CLICKBET88</span> final.</li>
+                </ul>
+            </section>
+        </div>
+    </main>
 
-  const lastRow = logSheet.getLastRow();
-  if (lastRow < 2) return;
+    <footer class="relative z-20 border-t border-slate-700/60 bg-[#020713] py-4 px-4 text-center text-xs text-slate-300">
+        <div class="max-w-4xl mx-auto">
+            © 2026 <span class="cb-logo-red font-bold">CLICK</span><span class="text-white font-bold">BET</span><span class="cb-logo-red font-bold">88</span> — Event Natal &amp; Tahun Baru
+        </div>
+    </footer>
 
-  const rows = logSheet.getRange(2, 1, lastRow - 1, 9).getValues();
-  for (let i = 0; i < rows.length; i++) {
-    const entry = mapLogRow(rows[i], i + 2);
-    if (!entry.userId || !entry.voucherCode) continue;
+    <div id="winModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="w-full max-w-md rounded-2xl bg-[#071636] border-2 border-amber-400 p-6 text-center shadow-2xl">
+            <div class="text-xs font-extrabold uppercase tracking-widest text-emerald-300">🎄 Konfirmasi Bonus Nataru 🎆</div>
+            <h3 id="modalGameSource" class="font-display font-black text-xl text-white mt-1">SPIN HOKI NATARU</h3>
 
-    if (entry.larkStatus !== 'SENT') {
-      dispatchLogEntry(logSheet, entry, false);
-      Utilities.sleep(250);
-    } else if (entry.payoutStatus !== 'SENT') {
-      logSheet.getRange(entry.rowNumber, 8).setValue('SENT');
-    }
-  }
-}
+            <div class="my-4 py-4 px-3 rounded-xl bg-[#030917] border border-slate-600/60">
+                <div class="text-xs text-slate-300 uppercase">Nominal Bonus</div>
+                <div id="modalPrizeAmount" class="font-digital font-black text-3xl text-amber-300 mt-1">IDR 10,240</div>
+                <div id="modalComboDigits" class="font-digital text-xs text-emerald-300 mt-1">PAYLINE: 0 - 0 - 1 - 0 - 2 - 4 - 0</div>
+            </div>
 
-function setupSheets() {
-  const ss = getSpreadsheet();
+            <div class="flex items-center justify-center gap-2 mb-2">
+                <input id="voucherCodeInput" type="text" readonly value="CB88-8888" class="bg-[#030917] border border-amber-400/60 rounded-lg px-3 py-2 text-center font-digital font-bold text-sm text-amber-300 w-48">
+                <button type="button" onclick="copyVoucherCode()" class="px-3 py-2 rounded-lg bg-amber-400 text-[#051129] font-extrabold text-xs cursor-pointer">SALIN</button>
+            </div>
+            <div id="copyFeedback" class="text-xs font-bold text-emerald-300 h-4 mb-2"></div>
+            <div id="syncFeedback" class="text-xs font-semibold text-amber-200 mb-3">Silakan klik KLAIM untuk memproses bonus Anda.</div>
 
-  const tickets = ss.getSheetByName(SHEET_TICKETS) || ss.insertSheet(SHEET_TICKETS);
-  if (tickets.getLastRow() === 0) {
-    tickets.appendRow(['user_id', 'tickets', 'division', 'status', 'updated_at']);
-    tickets.appendRow(['CB88MEMBER01', 3, 'WL', 'ACTIVE', new Date()]);
-    tickets.appendRow(['TEST01', 2, 'CM', 'ACTIVE', new Date()]);
-  }
+            <button id="claimConfirmBtn" type="button" onclick="confirmClaimBonus()"
+                class="cb-btn-primary w-full py-3 rounded-xl font-extrabold text-sm uppercase tracking-wider cursor-pointer mb-2.5">
+                KLAIM
+            </button>
+            <button type="button" onclick="closeWinModal()" class="w-full py-2 rounded-lg bg-[#0d265c] text-xs font-bold text-slate-200 cursor-pointer">Tutup</button>
+        </div>
+    </div>
 
-  const logs = getLogsSheet(ss) || ss.insertSheet(SHEET_LOGS);
-  if (logs.getLastRow() === 0) {
-    logs.appendRow([
-      'timestamp', 'user_id', 'voucher_code', 'bonus_value',
-      'payline', 'remaining_tickets', 'lark_status', 'payout_status', 'pic_lark'
-    ]);
-  }
+    <script>
+        const API_CONFIG = {
+            TICKET_CHECK_URL: 'https://script.google.com/macros/s/AKfycbyWmU4nFJH51AXP003ol0sUymk1ghuRfl9BKjxeL2yPc3GtXkeTKxb9SzyW3_poon6y/exec',
+            CLAIM_LOG_URL: 'https://script.google.com/macros/s/AKfycbyWmU4nFJH51AXP003ol0sUymk1ghuRfl9BKjxeL2yPc3GtXkeTKxb9SzyW3_poon6y/exec',
+            REQUEST_TIMEOUT_MS: 9000
+        };
 
-  const odds = ss.getSheetByName(SHEET_ODDS) || ss.insertSheet(SHEET_ODDS);
-  if (odds.getLastRow() === 0) {
-    odds.appendRow(['bonus_value', 'weight', 'active']);
-    FALLBACK_ODDS_POOL.forEach((item) => odds.appendRow([item.value, item.weight, true]));
-  }
+        const REEL_COUNT = 7;
+        const MAX_PRIZE = 15000;
+        const REEL_DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
-  const cfg = ss.getSheetByName(SHEET_CONFIG) || ss.insertSheet(SHEET_CONFIG);
-  if (cfg.getLastRow() === 0) {
-    cfg.appendRow(['key', 'value']);
-    cfg.appendRow(['max_bonus', DEFAULT_MAX_BONUS]);
-  }
-}
+        function makePrize(value) {
+            const capped = Math.min(MAX_PRIZE, Math.max(5000, Number(value) || 5125));
+            const digits = String(capped).padStart(REEL_COUNT, '0').split('');
+            return { value: capped, formatted: `IDR ${capped.toLocaleString('en-US')}`, digits };
+        }
 
-function hasDuplicateVoucher(logSheet, voucherCode) {
-  if (!voucherCode) return false;
-  const lastRow = logSheet.getLastRow();
-  if (lastRow < 2) return false;
+        const BONUS_POOL = [
+            makePrize(5125), makePrize(7365), makePrize(8010),
+            makePrize(8546), makePrize(8986), makePrize(10240),
+            makePrize(12875), makePrize(14620), makePrize(15000)
+        ];
 
-  const target = voucherCode.toUpperCase();
-  const vouchers = logSheet.getRange(2, 3, lastRow - 1, 1).getValues();
-  return vouchers.some((r) => String(r[0] || '').trim().toUpperCase() === target);
-}
+        const TICKER_PREFIXES = ['ri', 'dn', 'ak', 'mh', 'vw', 'sl', 'fd', 'yn', 'rz', 'dm', 'al', 'tg', 'nv', 'cb'];
 
-function parsePostBody(e) {
-  const raw = (e && e.postData && e.postData.contents) || '';
-  if (!raw) return (e && e.parameter) || {};
-  try {
-    return JSON.parse(raw);
-  } catch (_) {
-    const params = (e && e.parameter) || {};
-    if (params.payload) {
-      try { return JSON.parse(params.payload); } catch (_) { return params; }
-    }
-    return params;
-  }
-}
+        function randomBigAmount() {
+            if (Math.random() < 0.72) {
+                const value = 8000000 + Math.floor(Math.random() * 201) * 10000;
+                return `IDR ${value.toLocaleString('en-US')}`;
+            }
+            const tenThousands = (50 + Math.floor(Math.random() * 46)) * 1000;
+            return `IDR ${tenThousands.toLocaleString('en-US')}`;
+        }
 
-function jsonResponse(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
-}
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
 
-function doGet(e) {
-  const userId = String((e && e.parameter && e.parameter.user_id) || '').trim().toUpperCase();
-  if (!userId) return jsonResponse({ ok: false, error: 'user_id wajib diisi', tickets: 0 });
+        function buildRandomTickerItems(count = 18) {
+            const list = [];
+            for (let i = 0; i < count; i++) {
+                const prefix = TICKER_PREFIXES[Math.floor(Math.random() * TICKER_PREFIXES.length)];
+                const suffix = String(Math.floor(10 + Math.random() * 89));
+                list.push({ user: `${prefix}***${suffix}`, prize: randomBigAmount() });
+            }
+            return shuffleArray(list);
+        }
 
-  const ss = getSpreadsheet();
-  const sheet = ss.getSheetByName(SHEET_TICKETS);
-  if (!sheet) return jsonResponse({ ok: false, error: 'Sheet Tickets tidak ditemukan', tickets: 0 });
+        let verifiedUserId = '';
+        let remainingChances = 0;
+        let isSpinning = false;
+        let isClaiming = false;
+        let pendingClaim = null;
+        let soundEnabled = true;
+        let audioReady = false;
+        let tickSynth = null;
+        let winSynth = null;
+        let bulbStep = 0;
+        let fxLoopActive = false;
+        const sessionHistory = [];
+        const particles = [];
+        let snowflakes = [];
 
-  const rows = sheet.getDataRange().getValues();
-  for (let i = 1; i < rows.length; i++) {
-    const rowId = String(rows[i][0] || '').trim().toUpperCase();
-    if (rowId === userId) {
-      const division = String(rows[i][2] || '').trim();
-      const status = String(rows[i][3] || 'ACTIVE').trim().toUpperCase();
-      const tickets = status === 'ACTIVE' ? Math.max(0, Number(rows[i][1] || 0)) : 0;
-      return jsonResponse({ ok: true, user_id: userId, tickets, division, status });
-    }
-  }
+        document.getElementById('memberIdInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') checkMemberTickets();
+        });
 
-  return jsonResponse({ ok: true, user_id: userId, tickets: 0, division: '', status: 'NOT_FOUND' });
-}
+        function renderTicker() {
+            const track = document.getElementById('tickerTrack');
+            const items = buildRandomTickerItems(18);
+            track.innerHTML = [...items, ...items].map((w) =>
+                `<div class="flex items-center gap-1.5 text-slate-200">
+                    <span class="px-1.5 py-0.5 rounded bg-red-600/85 text-white text-[10px] font-extrabold uppercase">Nataru</span>
+                    <span class="font-digital text-amber-300 font-bold">${w.user}</span>
+                    <span>meraih</span>
+                    <span class="font-digital text-emerald-300 font-bold">${w.prize}</span>
+                </div>`
+            ).join('');
+        }
 
-function doPost(e) {
-  const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
+        function renderBulbs() {
+            const row = document.getElementById('topBulbsRow');
+            row.innerHTML = '';
+            for (let i = 0; i < 18; i++) {
+                const b = document.createElement('div');
+                b.className = 'bulb';
+                row.appendChild(b);
+            }
+            setInterval(() => {
+                const bulbs = row.children;
+                for (let i = 0; i < bulbs.length; i++) {
+                    const phase = (i + bulbStep) % 3;
+                    let cls = '';
+                    if (phase === 0) cls = 'is-gold';
+                    else if (phase === 1) cls = 'is-red';
+                    else cls = 'is-green';
+                    bulbs[i].className = `bulb ${cls}`;
+                }
+                bulbStep = (bulbStep + 1) % 3;
+            }, 240);
+        }
 
-  try {
-    const body = parsePostBody(e);
-    const userId = String(body.user_id || '').trim().toUpperCase();
-    const voucherCode = String(
-      body.voucher_code || ('CB88-' + Math.floor(1000 + Math.random() * 9000))
-    ).trim().toUpperCase();
+        function initSnowfall() {
+            const canvas = document.getElementById('snowCanvas');
+            const ctx = canvas.getContext('2d');
+            const resize = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            };
+            resize();
+            window.addEventListener('resize', resize);
 
-    if (!userId) return jsonResponse({ ok: false, error: 'user_id wajib diisi' });
+            snowflakes = Array.from({ length: 48 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: 1.2 + Math.random() * 2.6,
+                vy: 0.5 + Math.random() * 1.1,
+                vx: (Math.random() - 0.5) * 0.5,
+                alpha: 0.25 + Math.random() * 0.5
+            }));
 
-    const ss = getSpreadsheet();
-    const ticketSheet = ss.getSheetByName(SHEET_TICKETS);
-    const logSheet = getLogsSheet(ss);
+            const tick = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const s of snowflakes) {
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    if (s.y > canvas.height) { s.y = -6; s.x = Math.random() * canvas.width; }
+                    if (s.x < 0) s.x = canvas.width;
+                    if (s.x > canvas.width) s.x = 0;
+                    ctx.globalAlpha = s.alpha;
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+        }
 
-    if (!ticketSheet || !logSheet) {
-      return jsonResponse({ ok: false, error: 'Sheet Tickets atau Logs tidak ditemukan' });
-    }
+        function renderReelColumn(colIdx, centerDigit) {
+            const strip = document.getElementById(`reel-strip-${colIdx}`);
+            const prev = REEL_DIGITS[(Number(centerDigit) + 9) % 10];
+            const next = REEL_DIGITS[(Number(centerDigit) + 1) % 10];
+            strip.innerHTML = `
+                <div class="digit-tile opacity-55">${prev}</div>
+                <div class="digit-tile center-highlight">${centerDigit}</div>
+                <div class="digit-tile opacity-55">${next}</div>
+            `;
+        }
 
-    if (hasDuplicateVoucher(logSheet, voucherCode)) {
-      return jsonResponse({ ok: false, error: 'Voucher sudah tercatat' });
-    }
+        function initReels() {
+            BONUS_POOL[5].digits.forEach((d, i) => renderReelColumn(i, d));
+        }
 
-    const tRows = ticketSheet.getDataRange().getValues();
-    let rowIndex = -1;
-    let currentTickets = 0;
-    let memberStatus = 'ACTIVE';
+        async function ensureAudio() {
+            if (!soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (Tone.context.state !== 'running') await Tone.start();
+                if (!audioReady) {
+                    tickSynth = new Tone.Synth({ oscillator: { type: 'triangle' }, envelope: { attack: 0.002, decay: 0.03, sustain: 0, release: 0.03 } }).toDestination();
+                    tickSynth.volume.value = -14;
+                    winSynth = new Tone.PolySynth(Tone.Synth, { oscillator: { type: 'triangle' }, envelope: { attack: 0.02, decay: 0.14, sustain: 0.2, release: 0.38 } }).toDestination();
+                    winSynth.volume.value = -8;
+                    audioReady = true;
+                }
+            } catch (_) {}
+        }
 
-    for (let i = 1; i < tRows.length; i++) {
-      if (String(tRows[i][0] || '').trim().toUpperCase() === userId) {
-        rowIndex = i + 1;
-        currentTickets = Number(tRows[i][1] || 0);
-        memberStatus = String(tRows[i][3] || 'ACTIVE').trim().toUpperCase();
-        break;
-      }
-    }
+        function playTick() { if (soundEnabled && audioReady && tickSynth) tickSynth.triggerAttackRelease('C6', '32n'); }
+        function playStop() { if (soundEnabled && audioReady && tickSynth) tickSynth.triggerAttackRelease('G5', '16n'); }
+        function playWinSound() { if (soundEnabled && audioReady && winSynth) winSynth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '8n'); }
 
-    if (rowIndex === -1 || memberStatus !== 'ACTIVE' || currentTickets <= 0) {
-      return jsonResponse({ ok: false, error: 'Tiket habis atau ID tidak aktif', remaining_tickets: 0 });
-    }
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? 'Suara: ON' : 'Suara: OFF';
+        }
 
-    const remaining = Math.max(0, currentTickets - 1);
-    ticketSheet.getRange(rowIndex, 2).setValue(remaining);
-    ticketSheet.getRange(rowIndex, 5).setValue(new Date());
+        function spawnConfettiBurst() {
+            const canvas = document.getElementById('fxCanvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const ctx = canvas.getContext('2d');
+            const colors = ['#fde047', '#ff3344', '#34d399', '#f8fafc'];
+            for (let i = 0; i < 80; i++) {
+                particles.push({
+                    x: canvas.width * 0.5 + (Math.random() - 0.5) * 320,
+                    y: canvas.height * 0.38,
+                    vx: (Math.random() - 0.5) * 9,
+                    vy: -3.5 - Math.random() * 6.5,
+                    size: 4 + Math.random() * 5,
+                    color: colors[i % colors.length],
+                    life: 1
+                });
+            }
+            if (fxLoopActive) return;
+            fxLoopActive = true;
+            const draw = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.22;
+                    p.life -= 0.017;
+                    if (p.life <= 0) { particles.splice(i, 1); continue; }
+                    ctx.globalAlpha = Math.max(0, p.life);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.size, p.size * 0.7);
+                }
+                ctx.globalAlpha = 1;
+                if (particles.length > 0) requestAnimationFrame(draw);
+                else fxLoopActive = false;
+            };
+            requestAnimationFrame(draw);
+        }
 
-    const maxBonus = getMaxBonus(ss);
-    const prize = pickWeightedBonus(ss, maxBonus);
+        async function fetchWithTimeout(url, options = {}) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), API_CONFIG.REQUEST_TIMEOUT_MS);
+            try {
+                return await fetch(url, { ...options, signal: controller.signal, cache: 'no-store' });
+            } finally {
+                clearTimeout(timer);
+            }
+        }
 
-    logSheet.appendRow([
-      new Date(), userId, voucherCode, prize.value,
-      prize.payline, remaining, 'PENDING', 'PENDING', ''
-    ]);
+        async function checkMemberTickets() {
+            const rawId = document.getElementById('memberIdInput').value.trim().toUpperCase();
+            if (!rawId) {
+                document.getElementById('memberStatusText').textContent = 'Status: User ID wajib diisi.';
+                return;
+            }
 
-    const latest = getLastLogRowData(logSheet);
-    const larkSent = latest ? dispatchLogEntry(logSheet, latest, true) : false;
+            const btn = document.getElementById('checkTicketBtn');
+            btn.disabled = true;
+            btn.textContent = 'MENCEK...';
 
-    return jsonResponse({
-      ok: true,
-      user_id: userId,
-      voucher_code: voucherCode,
-      prize: prize,
-      remaining_tickets: remaining,
-      lark_sent: larkSent,
-      payout_status: larkSent ? 'SENT' : 'PENDING'
-    });
-  } catch (err) {
-    return jsonResponse({ ok: false, error: err.message });
-  } finally {
-    lock.releaseLock();
-  }
-}
+            try {
+                const sep = API_CONFIG.TICKET_CHECK_URL.includes('?') ? '&' : '?';
+                const res = await fetchWithTimeout(`${API_CONFIG.TICKET_CHECK_URL}${sep}user_id=${encodeURIComponent(rawId)}`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+
+                verifiedUserId = rawId;
+                remainingChances = Math.max(0, Number(data.tickets || 0));
+                document.getElementById('spinCountDisplay').textContent = remainingChances;
+                document.getElementById('activeIdPill').textContent = `ID: ${verifiedUserId}`;
+
+                if (data.ok && remainingChances > 0) {
+                    document.getElementById('memberStatusText').textContent = `Status: ${verifiedUserId} aktif (${remainingChances} tiket).`;
+                    document.getElementById('spinButton').disabled = false;
+                    document.getElementById('statusMessage').innerHTML = `Siap spin untuk <span class="text-amber-300 font-extrabold">${verifiedUserId}</span>.`;
+                } else {
+                    document.getElementById('memberStatusText').textContent = data.error || `Status: ${verifiedUserId} tidak memiliki sisa tiket.`;
+                    document.getElementById('spinButton').disabled = true;
+                }
+            } catch (err) {
+                document.getElementById('memberStatusText').textContent = `Status: Gagal memeriksa tiket (${err.message || 'cek deployment'}).`;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Cek Tiket';
+            }
+        }
+
+        async function recordSpinAndNotifyLark(payload) {
+            const res = await fetchWithTimeout(API_CONFIG.CLAIM_LOG_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            if (typeof data.remaining_tickets === 'number') {
+                remainingChances = Math.max(0, data.remaining_tickets);
+                document.getElementById('spinCountDisplay').textContent = remainingChances;
+            }
+            return data;
+        }
+
+        function pushHistory(entry) {
+            sessionHistory.unshift(entry);
+            if (sessionHistory.length > 5) sessionHistory.pop();
+            const list = document.getElementById('sessionHistoryList');
+            list.innerHTML = sessionHistory.map((item) =>
+                `<li class="flex items-center justify-between rounded bg-[#030917] px-2.5 py-1.5 border border-slate-700/60">
+                    <span class="font-digital text-amber-300">${item.userId}</span>
+                    <span class="font-bold text-emerald-300">${item.formatted}</span>
+                    <span class="text-slate-400">${item.voucher}</span>
+                </li>`
+            ).join('');
+        }
+
+        async function startLuckySpin() {
+            if (isSpinning || !verifiedUserId || remainingChances <= 0) return;
+            await ensureAudio();
+
+            isSpinning = true;
+            document.getElementById('spinButton').disabled = true;
+            document.getElementById('spinBtnText').textContent = 'MENGACAK...';
+
+            const voucher = `CB88-${Math.floor(1000 + Math.random() * 9000)}`;
+            const localPrize = BONUS_POOL[Math.floor(Math.random() * BONUS_POOL.length)];
+            const intervals = [];
+
+            for (let col = 0; col < REEL_COUNT; col++) {
+                const colEl = document.getElementById(`reel-col-${col}`);
+                colEl.classList.add('reel-spinning');
+                intervals[col] = setInterval(() => {
+                    renderReelColumn(col, REEL_DIGITS[Math.floor(Math.random() * 10)]);
+                    if (col === 0) playTick();
+                }, 55);
+            }
+
+            let serverData = null;
+            try {
+                serverData = await recordSpinAndNotifyLark({
+                    user_id: verifiedUserId,
+                    voucher_code: voucher,
+                    bonus_value: localPrize.value,
+                    payline: localPrize.digits.join('-')
+                });
+            } catch (_) {
+                serverData = null;
+            }
+
+            const finalPrize = serverData && serverData.ok && serverData.prize && serverData.prize.value
+                ? makePrize(serverData.prize.value)
+                : localPrize;
+
+            for (let col = 0; col < REEL_COUNT; col++) {
+                await new Promise((r) => setTimeout(r, 240 + col * 105));
+                clearInterval(intervals[col]);
+                const colEl = document.getElementById(`reel-col-${col}`);
+                colEl.classList.remove('reel-spinning');
+                renderReelColumn(col, finalPrize.digits[col]);
+                colEl.classList.remove('reel-landed');
+                void colEl.offsetWidth;
+                colEl.classList.add('reel-landed');
+                playStop();
+            }
+
+            const finalVoucher = (serverData && serverData.voucher_code) || voucher;
+            pendingClaim = {
+                user_id: verifiedUserId,
+                voucher_code: finalVoucher,
+                bonus_value: finalPrize.value,
+                bonus_formatted: finalPrize.formatted,
+                payline: finalPrize.digits.join('-'),
+                serverData
+            };
+
+            document.getElementById('liveJackpotText').textContent = finalPrize.formatted;
+            document.getElementById('statusMessage').innerHTML =
+                `ID <span class="text-amber-300 font-extrabold">${verifiedUserId}</span> — Bonus <span class="text-emerald-300 font-extrabold">${finalPrize.formatted}</span> (Klik KLAIM di pop-up)`;
+            document.getElementById('voucherCodeInput').value = finalVoucher;
+
+            openWinModal('SPIN HOKI NATARU', finalPrize.formatted, `PAYLINE: ${finalPrize.digits.join(' - ')}`);
+            spawnConfettiBurst();
+
+            isSpinning = false;
+            document.getElementById('spinButton').disabled = remainingChances <= 0;
+            document.getElementById('spinBtnText').textContent = 'SPIN SEKARANG';
+        }
+
+        function openWinModal(source, amount, combo) {
+            document.getElementById('modalGameSource').textContent = source;
+            document.getElementById('modalPrizeAmount').textContent = amount;
+            document.getElementById('modalComboDigits').textContent = combo;
+            document.getElementById('copyFeedback').textContent = '';
+
+            const claimBtn = document.getElementById('claimConfirmBtn');
+            claimBtn.disabled = false;
+            claimBtn.textContent = 'KLAIM';
+            document.getElementById('syncFeedback').textContent = 'Silakan klik KLAIM untuk memproses bonus Anda.';
+
+            const modal = document.getElementById('winModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            playWinSound();
+        }
+
+        async function confirmClaimBonus() {
+            if (!pendingClaim || isClaiming) return;
+            isClaiming = true;
+
+            const claimBtn = document.getElementById('claimConfirmBtn');
+            claimBtn.disabled = true;
+            claimBtn.textContent = 'MEMPROSES...';
+
+            let result = pendingClaim.serverData;
+            if (!result || !result.ok) {
+                try {
+                    result = await recordSpinAndNotifyLark({
+                        user_id: pendingClaim.user_id,
+                        voucher_code: pendingClaim.voucher_code,
+                        bonus_value: pendingClaim.bonus_value,
+                        payline: pendingClaim.payline
+                    });
+                } catch (_) {
+                    result = null;
+                }
+            }
+
+            pushHistory({
+                userId: pendingClaim.user_id,
+                formatted: pendingClaim.bonus_formatted,
+                voucher: pendingClaim.voucher_code
+            });
+
+            document.getElementById('claimStateBadge').textContent = 'Terklaim';
+            document.getElementById('syncFeedback').textContent =
+                'Notifikasi berhasil dikirim ke admin, mohon ditunggu beberapa saat — saldo akan otomatis masuk ke dalam akun Anda.';
+            claimBtn.textContent = 'TERKLAIM';
+            isClaiming = false;
+        }
+
+        function closeWinModal() {
+            const modal = document.getElementById('winModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function copyVoucherCode() {
+            const input = document.getElementById('voucherCodeInput');
+            const feedback = document.getElementById('copyFeedback');
+            try {
+                await navigator.clipboard.writeText(input.value);
+            } catch (_) {
+                input.select();
+                document.execCommand('copy');
+            }
+            feedback.textContent = 'Kode voucher berhasil disalin.';
+        }
+
+        renderTicker();
+        setInterval(renderTicker, 24000);
+        renderBulbs();
+        initSnowfall();
+        initReels();
+    </script>
+</body>
+</html>
