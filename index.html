@@ -8,17 +8,14 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@700;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
         :root {
             --cb-navy-dark: #030917;
-            --cb-navy-mid: #08193d;
-            --cb-royal: #0f2c6b;
             --cb-red: #e11d2e;
             --cb-red-bright: #ff2a3c;
             --cb-gold: #f5c242;
-            --cb-gold-bright: #ffe680;
             --cb-emerald: #10b981;
         }
 
@@ -27,33 +24,32 @@
             background:
                 radial-gradient(circle at 50% 0%, rgba(225, 29, 46, 0.22), transparent 42%),
                 radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.14), transparent 36%),
-                linear-gradient(180deg, rgba(4, 11, 29, 0.76) 0%, rgba(2, 6, 17, 0.90) 100%),
+                linear-gradient(180deg, rgba(4, 11, 29, 0.78) 0%, rgba(2, 6, 17, 0.92) 100%),
                 url('https://www.image2url.com/r2/default/files/1797934652873-2b3f64f7-8b48-4445-b573-e881232f62a7.jpg') center / cover no-repeat fixed;
             color: #f8fafc;
             overflow-x: hidden;
         }
 
-        .font-display { font-family: 'Cinzel Decorative', serif; }
         .font-digital { font-family: 'Orbitron', sans-serif; }
+
+        .cb-logo-red {
+            color: var(--cb-red-bright);
+            text-shadow: 0 0 12px rgba(255, 42, 60, 0.45);
+        }
 
         .cb-title-gold {
             color: #ffe680;
             text-shadow: 0 3px 0 #78350f, 0 10px 24px rgba(0, 0, 0, 0.92);
         }
 
-        .cb-logo-red {
-            color: var(--cb-red-bright);
-            text-shadow: 0 0 14px rgba(225, 29, 46, 0.5);
-        }
-
         .cb-badge-red {
             background: linear-gradient(180deg, #ff3344 0%, #b90e1d 100%);
-            border: 1px solid rgba(255, 190, 196, 0.75);
-            box-shadow: 0 0 18px rgba(225, 29, 46, 0.45);
+            border: 1.5px solid rgba(255, 210, 214, 0.85);
+            box-shadow: 0 0 16px rgba(225, 29, 46, 0.55);
         }
 
         .cb-cabinet {
-            background: linear-gradient(180deg, rgba(14, 42, 102, 0.9) 0%, rgba(6, 20, 51, 0.93) 52%, rgba(2, 8, 23, 0.96) 100%);
+            background: linear-gradient(180deg, rgba(14, 42, 102, 0.92) 0%, rgba(6, 20, 51, 0.95) 52%, rgba(2, 8, 23, 0.97) 100%);
             border: 2px solid rgba(245, 194, 66, 0.88);
             box-shadow:
                 0 0 0 1px rgba(255, 42, 60, 0.25),
@@ -70,16 +66,30 @@
         }
         .cb-btn-primary:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
         .cb-btn-primary:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #78350f; }
-        .cb-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+        .cb-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-        .cb-btn-livechat {
+        .nav-livechat {
             background: linear-gradient(180deg, #ff3b4c 0%, #b90e1d 100%);
             color: #ffffff;
-            border: 1.5px solid rgba(254, 202, 202, 0.75);
-            box-shadow: 0 4px 0 #6b0811, 0 10px 18px rgba(0, 0, 0, 0.45);
-            transition: transform 0.12s ease, filter 0.12s ease;
+            border: 1.5px solid #fecaca;
+            box-shadow: 0 0 12px rgba(255, 42, 60, 0.45);
         }
-        .cb-btn-livechat:hover { filter: brightness(1.08); transform: translateY(-1px); }
+        .nav-telegram {
+            background: linear-gradient(180deg, #22b8ff 0%, #0284c7 100%);
+            color: #ffffff;
+            border: 1.5px solid #bae6fd;
+            box-shadow: 0 0 12px rgba(14, 165, 233, 0.45);
+        }
+        .nav-login {
+            background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+            color: #051129;
+            border: 1.5px solid #fef9c3;
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+        }
+        .nav-livechat:hover, .nav-telegram:hover, .nav-login:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
 
         .garland-row {
             display: flex;
@@ -183,15 +193,15 @@
     <canvas id="snowCanvas" class="overlay-canvas z-10"></canvas>
     <canvas id="fxCanvas" class="overlay-canvas z-30"></canvas>
 
-    <header class="relative z-20 border-b border-amber-400/40 bg-[#030917]/95 backdrop-blur-md">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <header class="relative z-20 border-b border-amber-400/50 bg-[#030917]/95 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="cb-badge-red w-10 h-10 rounded-xl text-white font-display font-black text-xl flex items-center justify-center">
+                <div class="cb-badge-red w-10 h-10 rounded-xl cb-logo-red font-extrabold text-lg flex items-center justify-center">
                     88
                 </div>
                 <div>
-                    <div class="font-display font-black text-lg sm:text-xl leading-none tracking-wide">
-                        <span class="cb-logo-red">CLICK</span><span class="text-white">BET</span><span class="cb-logo-red">88</span>
+                    <div class="font-extrabold text-lg sm:text-xl leading-none tracking-wide cb-logo-red">
+                        CLICKBET88
                     </div>
                     <div class="text-[11px] font-semibold tracking-wider text-emerald-300 uppercase mt-0.5">
                         Natal &amp; Tahun Baru • Spin Hoki
@@ -199,14 +209,27 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-2.5">
-                <div class="px-3.5 py-1.5 rounded-lg bg-[#091c45] border border-amber-400/50 text-xs sm:text-sm font-bold text-slate-100">
+            <nav class="flex flex-wrap items-center gap-2" aria-label="Menu utama">
+                <a href="https://click-lynk.com/LIVECHAT_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
+                    class="nav-livechat px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition">
+                    Live Chat
+                </a>
+                <a href="https://click-lynk.com/TELEGRAM_OFFCIAL_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
+                    class="nav-telegram px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition">
+                    Telegram
+                </a>
+                <a href="https://click-lynk.com/CLICKBET88_WL" target="_blank" rel="noopener noreferrer"
+                    class="nav-login px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition">
+                    Login
+                </a>
+                <div class="px-3 py-1.5 rounded-lg bg-[#091c45] border border-amber-400/60 text-xs sm:text-sm font-bold text-slate-100">
                     Tiket: <span id="spinCountDisplay" class="text-amber-300 font-black">-</span>
                 </div>
-                <button id="soundToggleBtn" type="button" onclick="toggleSound()" class="px-3 py-1.5 rounded-lg bg-[#091c45] hover:bg-[#102c66] border border-slate-400/40 text-xs sm:text-sm font-bold cursor-pointer">
+                <button id="soundToggleBtn" type="button" onclick="toggleSound()"
+                    class="px-3 py-1.5 rounded-lg bg-[#091c45] hover:bg-[#102c66] border border-slate-300/50 text-xs sm:text-sm font-bold cursor-pointer">
                     <span id="soundIcon">Suara: ON</span>
                 </button>
-            </div>
+            </nav>
         </div>
     </header>
 
@@ -215,16 +238,16 @@
     </div>
 
     <main class="relative z-20 flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-6">
-        <div class="text-center mb-5">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-red-700/90 border border-amber-300/60 text-white text-xs font-extrabold tracking-wider uppercase mb-2">
+        <div class="text-center mb-5 px-2">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-red-700/95 border border-amber-300/70 text-white text-xs font-extrabold tracking-wider uppercase mb-2.5 shadow-lg">
                 <span>🎄</span>
-                <span>Event Resmi Clickbet88</span>
+                <span>Event Resmi CLICKBET88</span>
                 <span>🎆</span>
             </div>
-            <h1 class="font-display font-black text-2xl sm:text-4xl cb-title-gold tracking-wide">
+            <h1 class="font-extrabold text-2xl sm:text-4xl cb-title-gold tracking-wide uppercase">
                 SPIN HOKI NATARU - CLICKBET88
             </h1>
-            <p class="text-xs sm:text-sm text-slate-200 mt-1.5 max-w-2xl mx-auto">
+            <p class="text-xs sm:text-sm text-slate-100 mt-2 max-w-2xl mx-auto leading-relaxed bg-[#030917]/75 border border-slate-600/40 rounded-xl px-4 py-2.5">
                 Verifikasi User ID member, putar 7 kolom payline dengan kesempatan hadiah hingga <span class="text-amber-300 font-bold">IDR 10,000,000</span>, lalu klik <span class="text-amber-300 font-bold">KLAIM</span> pada jendela hasil untuk menerbitkan kode voucher bonus.
             </p>
         </div>
@@ -295,15 +318,15 @@
                     RIWAYAT HADIAH
                 </button>
                 <a href="https://click-lynk.com/CLICKBET88_WL" target="_blank" rel="noopener noreferrer"
-                    class="w-full py-3 px-5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#051129] font-extrabold text-sm sm:text-base uppercase tracking-wider text-center transition">
+                    class="nav-login w-full py-3 px-5 rounded-xl font-extrabold text-sm sm:text-base uppercase tracking-wider text-center transition">
                     LINK LOGIN
                 </a>
                 <a href="https://click-lynk.com/LIVECHAT_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
-                    class="cb-btn-livechat w-full py-3 px-5 rounded-xl font-extrabold text-sm sm:text-base uppercase tracking-wider text-center">
+                    class="nav-livechat w-full py-3 px-5 rounded-xl font-extrabold text-sm sm:text-base uppercase tracking-wider text-center transition">
                     LIVECHAT
                 </a>
                 <a href="https://click-lynk.com/TELEGRAM_OFFCIAL_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
-                    class="w-full py-3 px-5 rounded-xl bg-sky-600 hover:bg-sky-500 border border-sky-300/60 text-white font-extrabold text-sm sm:text-base uppercase tracking-wider text-center transition">
+                    class="nav-telegram w-full py-3 px-5 rounded-xl font-extrabold text-sm sm:text-base uppercase tracking-wider text-center transition">
                     TELEGRAM
                 </a>
             </div>
@@ -322,17 +345,16 @@
 
     <footer class="relative z-20 border-t border-slate-700/60 bg-[#020713] py-4 px-4 text-center text-xs text-slate-300">
         <div class="max-w-4xl mx-auto">
-            © 2026 <span class="cb-logo-red font-bold">CLICK</span><span class="text-white font-bold">BET</span><span class="cb-logo-red font-bold">88</span> — Event Natal &amp; Tahun Baru
+            © 2026 <span class="cb-logo-red font-extrabold">CLICKBET88</span> — Event Natal &amp; Tahun Baru
         </div>
     </footer>
 
-    <!-- Pop-up Riwayat Hadiah -->
     <div id="historyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="w-full max-w-lg rounded-2xl bg-[#071636] border-2 border-amber-400 p-6 shadow-2xl">
             <div class="flex items-center justify-between gap-3 mb-4">
                 <div>
                     <div class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-300">CLICKBET88</div>
-                    <h3 class="font-display font-black text-xl text-amber-300">RIWAYAT HADIAH</h3>
+                    <h3 class="font-extrabold text-xl text-amber-300">RIWAYAT HADIAH</h3>
                 </div>
                 <button type="button" onclick="closeHistoryModal()"
                     class="px-3 py-1.5 rounded-lg bg-[#0d265c] hover:bg-[#163882] border border-amber-400/50 text-xs font-bold text-slate-100 cursor-pointer">
@@ -353,11 +375,10 @@
         </div>
     </div>
 
-    <!-- Pop-up Konfirmasi Klaim -->
     <div id="winModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="w-full max-w-md rounded-2xl bg-[#071636] border-2 border-amber-400 p-6 text-center shadow-2xl">
-            <div class="text-xs font-extrabold uppercase tracking-widest text-emerald-300">🎄 Konfirmasi Bonus Nataru 🎆</div>
-            <h3 id="modalGameSource" class="font-display font-black text-xl text-white mt-1">SPIN HOKI NATARU</h3>
+            <div class="text-xs font-extrabold uppercase tracking-widest text-emerald-300">Konfirmasi Bonus Nataru</div>
+            <h3 id="modalGameSource" class="font-extrabold text-xl text-white mt-1">SPIN HOKI NATARU</h3>
 
             <div class="my-4 py-4 px-3 rounded-xl bg-[#030917] border border-slate-600/60">
                 <div class="text-xs text-slate-300 uppercase">Nominal Bonus</div>
@@ -384,7 +405,7 @@
         const API_CONFIG = {
             TICKET_CHECK_URL: 'https://script.google.com/macros/s/AKfycbyWmU4nFJH51AXP003ol0sUymk1ghuRfl9BKjxeL2yPc3GtXkeTKxb9SzyW3_poon6y/exec',
             CLAIM_LOG_URL: 'https://script.google.com/macros/s/AKfycbyWmU4nFJH51AXP003ol0sUymk1ghuRfl9BKjxeL2yPc3GtXkeTKxb9SzyW3_poon6y/exec',
-            REQUEST_TIMEOUT_MS: 9000
+            REQUEST_TIMEOUT_MS: 6000
         };
 
         const REEL_COUNT = 7;
@@ -528,6 +549,7 @@
 
         function renderReelColumn(colIdx, centerDigit) {
             const strip = document.getElementById(`reel-strip-${colIdx}`);
+            if (!strip) return;
             const prev = REEL_DIGITS[(Number(centerDigit) + 9) % 10];
             const next = REEL_DIGITS[(Number(centerDigit) + 1) % 10];
             strip.innerHTML = `
@@ -555,9 +577,9 @@
             } catch (_) {}
         }
 
-        function playTick() { if (soundEnabled && audioReady && tickSynth) tickSynth.triggerAttackRelease('C6', '32n'); }
-        function playStop() { if (soundEnabled && audioReady && tickSynth) tickSynth.triggerAttackRelease('G5', '16n'); }
-        function playWinSound() { if (soundEnabled && audioReady && winSynth) winSynth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '8n'); }
+        function playTick() { try { if (soundEnabled && audioReady && tickSynth) tickSynth.triggerAttackRelease('C6', '32n'); } catch (_) {} }
+        function playStop() { try { if (soundEnabled && audioReady && tickSynth) tickSynth.triggerAttackRelease('G5', '16n'); } catch (_) {} }
+        function playWinSound() { try { if (soundEnabled && audioReady && winSynth) winSynth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '8n'); } catch (_) {} }
 
         function toggleSound() {
             soundEnabled = !soundEnabled;
@@ -565,42 +587,44 @@
         }
 
         function spawnConfettiBurst() {
-            const canvas = document.getElementById('fxCanvas');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            const ctx = canvas.getContext('2d');
-            const colors = ['#fde047', '#ff3344', '#34d399', '#f8fafc'];
-            for (let i = 0; i < 80; i++) {
-                particles.push({
-                    x: canvas.width * 0.5 + (Math.random() - 0.5) * 320,
-                    y: canvas.height * 0.38,
-                    vx: (Math.random() - 0.5) * 9,
-                    vy: -3.5 - Math.random() * 6.5,
-                    size: 4 + Math.random() * 5,
-                    color: colors[i % colors.length],
-                    life: 1
-                });
-            }
-            if (fxLoopActive) return;
-            fxLoopActive = true;
-            const draw = () => {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                for (let i = particles.length - 1; i >= 0; i--) {
-                    const p = particles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.vy += 0.22;
-                    p.life -= 0.017;
-                    if (p.life <= 0) { particles.splice(i, 1); continue; }
-                    ctx.globalAlpha = Math.max(0, p.life);
-                    ctx.fillStyle = p.color;
-                    ctx.fillRect(p.x, p.y, p.size, p.size * 0.7);
+            try {
+                const canvas = document.getElementById('fxCanvas');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                const ctx = canvas.getContext('2d');
+                const colors = ['#fde047', '#ff3344', '#34d399', '#f8fafc'];
+                for (let i = 0; i < 80; i++) {
+                    particles.push({
+                        x: canvas.width * 0.5 + (Math.random() - 0.5) * 320,
+                        y: canvas.height * 0.38,
+                        vx: (Math.random() - 0.5) * 9,
+                        vy: -3.5 - Math.random() * 6.5,
+                        size: 4 + Math.random() * 5,
+                        color: colors[i % colors.length],
+                        life: 1
+                    });
                 }
-                ctx.globalAlpha = 1;
-                if (particles.length > 0) requestAnimationFrame(draw);
-                else fxLoopActive = false;
-            };
-            requestAnimationFrame(draw);
+                if (fxLoopActive) return;
+                fxLoopActive = true;
+                const draw = () => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    for (let i = particles.length - 1; i >= 0; i--) {
+                        const p = particles[i];
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.22;
+                        p.life -= 0.017;
+                        if (p.life <= 0) { particles.splice(i, 1); continue; }
+                        ctx.globalAlpha = Math.max(0, p.life);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(p.x, p.y, p.size, p.size * 0.7);
+                    }
+                    ctx.globalAlpha = 1;
+                    if (particles.length > 0) requestAnimationFrame(draw);
+                    else fxLoopActive = false;
+                };
+                requestAnimationFrame(draw);
+            } catch (_) {}
         }
 
         async function fetchWithTimeout(url, options = {}) {
@@ -710,74 +734,83 @@
 
         async function startLuckySpin() {
             if (isSpinning || !verifiedUserId || remainingChances <= 0) return;
-            await ensureAudio();
 
             isSpinning = true;
             document.getElementById('spinButton').disabled = true;
             document.getElementById('spinBtnText').textContent = 'MENGACAK...';
 
+            const intervals = [];
             const voucher = `CB88-${Math.floor(1000 + Math.random() * 9000)}`;
             const localPrize = BONUS_POOL[Math.floor(Math.random() * BONUS_POOL.length)];
-            const intervals = [];
 
-            for (let col = 0; col < REEL_COUNT; col++) {
-                const colEl = document.getElementById(`reel-col-${col}`);
-                colEl.classList.add('reel-spinning');
-                intervals[col] = setInterval(() => {
-                    renderReelColumn(col, REEL_DIGITS[Math.floor(Math.random() * 10)]);
-                    if (col === 0) playTick();
-                }, 55);
-            }
-
-            let serverData = null;
             try {
-                serverData = await recordSpinAndNotifyLark({
+                await ensureAudio();
+
+                for (let col = 0; col < REEL_COUNT; col++) {
+                    const colEl = document.getElementById(`reel-col-${col}`);
+                    colEl.classList.add('reel-spinning');
+                    intervals[col] = setInterval(() => {
+                        renderReelColumn(col, REEL_DIGITS[Math.floor(Math.random() * 10)]);
+                        if (col === 0) playTick();
+                    }, 55);
+                }
+
+                let serverData = null;
+                try {
+                    serverData = await recordSpinAndNotifyLark({
+                        user_id: verifiedUserId,
+                        voucher_code: voucher,
+                        bonus_value: localPrize.value,
+                        payline: localPrize.digits.join('-')
+                    });
+                } catch (_) {
+                    serverData = null;
+                }
+
+                const finalPrize = serverData && serverData.ok && serverData.prize && serverData.prize.value
+                    ? makePrize(serverData.prize.value)
+                    : localPrize;
+
+                for (let col = 0; col < REEL_COUNT; col++) {
+                    await new Promise((r) => setTimeout(r, 220 + col * 95));
+                    clearInterval(intervals[col]);
+                    intervals[col] = null;
+                    const colEl = document.getElementById(`reel-col-${col}`);
+                    colEl.classList.remove('reel-spinning');
+                    renderReelColumn(col, finalPrize.digits[col]);
+                    colEl.classList.remove('reel-landed');
+                    void colEl.offsetWidth;
+                    colEl.classList.add('reel-landed');
+                    playStop();
+                }
+
+                const finalVoucher = (serverData && serverData.voucher_code) || voucher;
+                pendingClaim = {
                     user_id: verifiedUserId,
-                    voucher_code: voucher,
-                    bonus_value: localPrize.value,
-                    payline: localPrize.digits.join('-')
-                });
-            } catch (_) {
-                serverData = null;
+                    voucher_code: finalVoucher,
+                    bonus_value: finalPrize.value,
+                    bonus_formatted: finalPrize.formatted,
+                    payline: finalPrize.digits.join('-'),
+                    serverData
+                };
+
+                document.getElementById('liveJackpotText').textContent = finalPrize.formatted;
+                document.getElementById('statusMessage').innerHTML =
+                    `ID <span class="text-amber-300 font-extrabold">${verifiedUserId}</span> — Bonus <span class="text-emerald-300 font-extrabold">${finalPrize.formatted}</span> (Klik KLAIM di pop-up)`;
+                document.getElementById('voucherCodeInput').value = finalVoucher;
+
+                openWinModal('SPIN HOKI NATARU', finalPrize.formatted, `PAYLINE: ${finalPrize.digits.join(' - ')}`);
+                spawnConfettiBurst();
+            } finally {
+                for (let col = 0; col < intervals.length; col++) {
+                    if (intervals[col]) clearInterval(intervals[col]);
+                    const colEl = document.getElementById(`reel-col-${col}`);
+                    if (colEl) colEl.classList.remove('reel-spinning');
+                }
+                isSpinning = false;
+                document.getElementById('spinButton').disabled = remainingChances <= 0;
+                document.getElementById('spinBtnText').textContent = 'SPIN SEKARANG';
             }
-
-            const finalPrize = serverData && serverData.ok && serverData.prize && serverData.prize.value
-                ? makePrize(serverData.prize.value)
-                : localPrize;
-
-            for (let col = 0; col < REEL_COUNT; col++) {
-                await new Promise((r) => setTimeout(r, 240 + col * 105));
-                clearInterval(intervals[col]);
-                const colEl = document.getElementById(`reel-col-${col}`);
-                colEl.classList.remove('reel-spinning');
-                renderReelColumn(col, finalPrize.digits[col]);
-                colEl.classList.remove('reel-landed');
-                void colEl.offsetWidth;
-                colEl.classList.add('reel-landed');
-                playStop();
-            }
-
-            const finalVoucher = (serverData && serverData.voucher_code) || voucher;
-            pendingClaim = {
-                user_id: verifiedUserId,
-                voucher_code: finalVoucher,
-                bonus_value: finalPrize.value,
-                bonus_formatted: finalPrize.formatted,
-                payline: finalPrize.digits.join('-'),
-                serverData
-            };
-
-            document.getElementById('liveJackpotText').textContent = finalPrize.formatted;
-            document.getElementById('statusMessage').innerHTML =
-                `ID <span class="text-amber-300 font-extrabold">${verifiedUserId}</span> — Bonus <span class="text-emerald-300 font-extrabold">${finalPrize.formatted}</span> (Klik KLAIM di pop-up)`;
-            document.getElementById('voucherCodeInput').value = finalVoucher;
-
-            openWinModal('SPIN HOKI NATARU', finalPrize.formatted, `PAYLINE: ${finalPrize.digits.join(' - ')}`);
-            spawnConfettiBurst();
-
-            isSpinning = false;
-            document.getElementById('spinButton').disabled = remainingChances <= 0;
-            document.getElementById('spinBtnText').textContent = 'SPIN SEKARANG';
         }
 
         function openWinModal(source, amount, combo) {
@@ -805,31 +838,34 @@
             claimBtn.disabled = true;
             claimBtn.textContent = 'MEMPROSES...';
 
-            let result = pendingClaim.serverData;
-            if (!result || !result.ok) {
-                try {
-                    result = await recordSpinAndNotifyLark({
-                        user_id: pendingClaim.user_id,
-                        voucher_code: pendingClaim.voucher_code,
-                        bonus_value: pendingClaim.bonus_value,
-                        payline: pendingClaim.payline
-                    });
-                } catch (_) {
-                    result = null;
+            try {
+                let result = pendingClaim.serverData;
+                if (!result || !result.ok) {
+                    try {
+                        result = await recordSpinAndNotifyLark({
+                            user_id: pendingClaim.user_id,
+                            voucher_code: pendingClaim.voucher_code,
+                            bonus_value: pendingClaim.bonus_value,
+                            payline: pendingClaim.payline
+                        });
+                    } catch (_) {
+                        result = null;
+                    }
                 }
+
+                pushHistory({
+                    userId: pendingClaim.user_id,
+                    formatted: pendingClaim.bonus_formatted,
+                    voucher: pendingClaim.voucher_code
+                });
+
+                document.getElementById('claimStateBadge').textContent = 'Terklaim';
+                document.getElementById('syncFeedback').textContent =
+                    'Notifikasi berhasil dikirim ke admin, mohon ditunggu beberapa saat — saldo akan otomatis masuk ke dalam akun Anda.';
+                claimBtn.textContent = 'TERKLAIM';
+            } finally {
+                isClaiming = false;
             }
-
-            pushHistory({
-                userId: pendingClaim.user_id,
-                formatted: pendingClaim.bonus_formatted,
-                voucher: pendingClaim.voucher_code
-            });
-
-            document.getElementById('claimStateBadge').textContent = 'Terklaim';
-            document.getElementById('syncFeedback').textContent =
-                'Notifikasi berhasil dikirim ke admin, mohon ditunggu beberapa saat — saldo akan otomatis masuk ke dalam akun Anda.';
-            claimBtn.textContent = 'TERKLAIM';
-            isClaiming = false;
         }
 
         function closeWinModal() {
