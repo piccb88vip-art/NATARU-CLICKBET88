@@ -184,7 +184,7 @@
     <canvas id="fxCanvas" class="overlay-canvas z-30"></canvas>
 
     <header class="relative z-20 border-b border-amber-400/40 bg-[#030917]/95 backdrop-blur-md">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <div class="cb-badge-red w-10 h-10 rounded-xl text-white font-display font-black text-xl flex items-center justify-center">
                     88
@@ -199,26 +199,14 @@
                 </div>
             </div>
 
-            <nav class="flex flex-wrap items-center gap-2" aria-label="Menu utama">
-                <a href="https://click-lynk.com/LIVECHAT_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
-                    class="cb-btn-livechat px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold">
-                    Live Chat
-                </a>
-                <a href="https://click-lynk.com/TELEGRAM_OFFCIAL_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
-                    class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 border border-sky-300/50 text-white text-xs sm:text-sm font-bold">
-                    Telegram
-                </a>
-                <a href="https://click-lynk.com/CLICKBET88_WL" target="_blank" rel="noopener noreferrer"
-                    class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#051129] text-xs sm:text-sm font-extrabold">
-                    Login
-                </a>
-                <div class="px-3 py-1.5 rounded-lg bg-[#091c45] border border-amber-400/50 text-xs sm:text-sm font-bold text-slate-100">
+            <div class="flex items-center gap-2.5">
+                <div class="px-3.5 py-1.5 rounded-lg bg-[#091c45] border border-amber-400/50 text-xs sm:text-sm font-bold text-slate-100">
                     Tiket: <span id="spinCountDisplay" class="text-amber-300 font-black">-</span>
                 </div>
                 <button id="soundToggleBtn" type="button" onclick="toggleSound()" class="px-3 py-1.5 rounded-lg bg-[#091c45] hover:bg-[#102c66] border border-slate-400/40 text-xs sm:text-sm font-bold cursor-pointer">
                     <span id="soundIcon">Suara: ON</span>
                 </button>
-            </nav>
+            </div>
         </div>
     </header>
 
@@ -297,30 +285,39 @@
                 Masukkan User ID lalu klik <span class="text-amber-300 font-extrabold">Cek Tiket</span> untuk membuka tombol spin.
             </div>
 
-            <button id="spinButton" type="button" onclick="startLuckySpin()" disabled
-                class="cb-btn-primary w-full mt-4 py-3.5 px-6 rounded-xl font-extrabold text-base sm:text-lg uppercase tracking-wider cursor-pointer">
-                <span id="spinBtnText">SPIN SEKARANG</span>
-            </button>
+            <div class="mt-4 flex flex-col gap-2.5">
+                <button id="spinButton" type="button" onclick="startLuckySpin()" disabled
+                    class="cb-btn-primary w-full py-3.5 px-6 rounded-xl font-extrabold text-base sm:text-lg uppercase tracking-wider cursor-pointer">
+                    <span id="spinBtnText">SPIN SEKARANG</span>
+                </button>
+                <button id="historyBtn" type="button" onclick="openHistoryModal()"
+                    class="w-full py-3 px-5 rounded-xl bg-[#0b2152] hover:bg-[#13337a] border border-amber-400/75 text-amber-300 font-extrabold text-sm sm:text-base uppercase tracking-wider text-center cursor-pointer transition">
+                    RIWAYAT HADIAH
+                </button>
+                <a href="https://click-lynk.com/CLICKBET88_WL" target="_blank" rel="noopener noreferrer"
+                    class="w-full py-3 px-5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#051129] font-extrabold text-sm sm:text-base uppercase tracking-wider text-center transition">
+                    LINK LOGIN
+                </a>
+                <a href="https://click-lynk.com/LIVECHAT_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
+                    class="cb-btn-livechat w-full py-3 px-5 rounded-xl font-extrabold text-sm sm:text-base uppercase tracking-wider text-center">
+                    LIVECHAT
+                </a>
+                <a href="https://click-lynk.com/TELEGRAM_OFFCIAL_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
+                    class="w-full py-3 px-5 rounded-xl bg-sky-600 hover:bg-sky-500 border border-sky-300/60 text-white font-extrabold text-sm sm:text-base uppercase tracking-wider text-center transition">
+                    TELEGRAM
+                </a>
+            </div>
         </section>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-            <section class="rounded-xl bg-[#051029]/95 border border-amber-400/40 p-4">
-                <h2 class="font-extrabold text-xs sm:text-sm text-amber-300 uppercase tracking-wide mb-2.5">Riwayat Spin Sesi Ini</h2>
-                <ul id="sessionHistoryList" class="space-y-1.5 text-xs text-slate-300">
-                    <li class="text-slate-400">Belum ada spin tercatat di sesi ini.</li>
-                </ul>
-            </section>
-
-            <section class="rounded-xl bg-[#051029]/95 border border-amber-400/40 p-4">
-                <h2 class="font-extrabold text-xs sm:text-sm text-amber-300 uppercase tracking-wide mb-2.5">T&amp;C Singkat</h2>
-                <ul class="space-y-2 text-xs text-slate-300 leading-relaxed list-disc pl-4">
-                    <li>1 tiket = 1 spin &amp; 1 kode voucher.</li>
-                    <li>Wajib klik <span class="text-amber-300 font-semibold">KLAIM</span> di pop-up untuk kirim ke admin.</li>
-                    <li>Saldo masuk otomatis setelah verifikasi; tunggu beberapa saat.</li>
-                    <li>Keputusan <span class="text-amber-300 font-semibold">CLICKBET88</span> final.</li>
-                </ul>
-            </section>
-        </div>
+        <section class="rounded-xl bg-[#051029]/95 border border-amber-400/40 p-4 mt-5">
+            <h2 class="font-extrabold text-xs sm:text-sm text-amber-300 uppercase tracking-wide mb-2.5">T&amp;C Singkat</h2>
+            <ul class="space-y-2 text-xs text-slate-300 leading-relaxed list-disc pl-4">
+                <li>1 tiket = 1 spin &amp; 1 kode voucher.</li>
+                <li>Wajib klik <span class="text-amber-300 font-semibold">KLAIM</span> di pop-up untuk kirim ke admin.</li>
+                <li>Saldo masuk otomatis setelah verifikasi; tunggu beberapa saat.</li>
+                <li>Keputusan <span class="text-amber-300 font-semibold">CLICKBET88</span> final.</li>
+            </ul>
+        </section>
     </main>
 
     <footer class="relative z-20 border-t border-slate-700/60 bg-[#020713] py-4 px-4 text-center text-xs text-slate-300">
@@ -329,6 +326,34 @@
         </div>
     </footer>
 
+    <!-- Pop-up Riwayat Hadiah -->
+    <div id="historyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="w-full max-w-lg rounded-2xl bg-[#071636] border-2 border-amber-400 p-6 shadow-2xl">
+            <div class="flex items-center justify-between gap-3 mb-4">
+                <div>
+                    <div class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-300">CLICKBET88</div>
+                    <h3 class="font-display font-black text-xl text-amber-300">RIWAYAT HADIAH</h3>
+                </div>
+                <button type="button" onclick="closeHistoryModal()"
+                    class="px-3 py-1.5 rounded-lg bg-[#0d265c] hover:bg-[#163882] border border-amber-400/50 text-xs font-bold text-slate-100 cursor-pointer">
+                    Tutup
+                </button>
+            </div>
+
+            <ul id="sessionHistoryList" class="space-y-2 text-xs text-slate-300 max-h-72 overflow-y-auto pr-1">
+                <li class="rounded-lg bg-[#030917] px-3 py-2.5 border border-slate-700/60 text-slate-400 text-center">
+                    Belum ada riwayat hadiah pada sesi ini.
+                </li>
+            </ul>
+
+            <button type="button" onclick="closeHistoryModal()"
+                class="cb-btn-primary w-full mt-5 py-3 rounded-xl font-extrabold text-sm uppercase tracking-wider cursor-pointer">
+                Kembali ke Home
+            </button>
+        </div>
+    </div>
+
+    <!-- Pop-up Konfirmasi Klaim -->
     <div id="winModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="w-full max-w-md rounded-2xl bg-[#071636] border-2 border-amber-400 p-6 text-center shadow-2xl">
             <div class="text-xs font-extrabold uppercase tracking-widest text-emerald-300">🎄 Konfirmasi Bonus Nataru 🎆</div>
@@ -345,7 +370,7 @@
                 <button type="button" onclick="copyVoucherCode()" class="px-3 py-2 rounded-lg bg-amber-400 text-[#051129] font-extrabold text-xs cursor-pointer">SALIN</button>
             </div>
             <div id="copyFeedback" class="text-xs font-bold text-emerald-300 h-4 mb-2"></div>
-            <div id="syncFeedback" class="text-xs font-semibold text-amber-200 mb-3">Silakan klik KLAIM untuk memproses bonus Anda.</div>
+            <div id="syncFeedback" class="text-xs font-semibold text-amber-200 mb-3"></div>
 
             <button id="claimConfirmBtn" type="button" onclick="confirmClaimBonus()"
                 class="cb-btn-primary w-full py-3 rounded-xl font-extrabold text-sm uppercase tracking-wider cursor-pointer mb-2.5">
@@ -641,17 +666,46 @@
             return data;
         }
 
-        function pushHistory(entry) {
-            sessionHistory.unshift(entry);
-            if (sessionHistory.length > 5) sessionHistory.pop();
+        function renderHistoryList() {
             const list = document.getElementById('sessionHistoryList');
-            list.innerHTML = sessionHistory.map((item) =>
-                `<li class="flex items-center justify-between rounded bg-[#030917] px-2.5 py-1.5 border border-slate-700/60">
-                    <span class="font-digital text-amber-300">${item.userId}</span>
-                    <span class="font-bold text-emerald-300">${item.formatted}</span>
-                    <span class="text-slate-400">${item.voucher}</span>
+            if (!sessionHistory.length) {
+                list.innerHTML = `
+                    <li class="rounded-lg bg-[#030917] px-3 py-2.5 border border-slate-700/60 text-slate-400 text-center">
+                        Belum ada riwayat hadiah pada sesi ini.
+                    </li>`;
+                return;
+            }
+            list.innerHTML = sessionHistory.map((item) => `
+                <li class="flex items-center justify-between gap-2 rounded-lg bg-[#030917] px-3 py-2.5 border border-slate-700/60">
+                    <div>
+                        <div class="font-digital text-amber-300 font-bold">${item.userId}</div>
+                        <div class="text-[11px] text-slate-400">${item.voucher}</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="font-digital font-bold text-emerald-300">${item.formatted}</div>
+                        <div class="text-[10px] text-amber-200 uppercase">Terklaim</div>
+                    </div>
                 </li>`
             ).join('');
+        }
+
+        function pushHistory(entry) {
+            sessionHistory.unshift(entry);
+            if (sessionHistory.length > 20) sessionHistory.pop();
+            renderHistoryList();
+        }
+
+        function openHistoryModal() {
+            renderHistoryList();
+            const modal = document.getElementById('historyModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeHistoryModal() {
+            const modal = document.getElementById('historyModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         async function startLuckySpin() {
@@ -735,7 +789,7 @@
             const claimBtn = document.getElementById('claimConfirmBtn');
             claimBtn.disabled = false;
             claimBtn.textContent = 'KLAIM';
-            document.getElementById('syncFeedback').textContent = 'Silakan klik KLAIM untuk memproses bonus Anda.';
+            document.getElementById('syncFeedback').textContent = '';
 
             const modal = document.getElementById('winModal');
             modal.classList.remove('hidden');
@@ -801,6 +855,7 @@
         renderBulbs();
         initSnowfall();
         initReels();
+        renderHistoryList();
     </script>
 </body>
 </html>
