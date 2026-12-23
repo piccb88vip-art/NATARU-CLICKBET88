@@ -76,11 +76,10 @@
             background: linear-gradient(180deg, #ff3b4c 0%, #b90e1d 100%);
             color: #ffffff;
             border: 1.5px solid rgba(254, 202, 202, 0.75);
-            box-shadow: 0 5px 0 #6b0811, 0 12px 22px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 4px 0 #6b0811, 0 10px 18px rgba(0, 0, 0, 0.45);
             transition: transform 0.12s ease, filter 0.12s ease;
         }
         .cb-btn-livechat:hover { filter: brightness(1.08); transform: translateY(-1px); }
-        .cb-btn-livechat:active { transform: translateY(3px); box-shadow: 0 2px 0 #6b0811; }
 
         .garland-row {
             display: flex;
@@ -185,7 +184,7 @@
     <canvas id="fxCanvas" class="overlay-canvas z-30"></canvas>
 
     <header class="relative z-20 border-b border-amber-400/40 bg-[#030917]/95 backdrop-blur-md">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <div class="cb-badge-red w-10 h-10 rounded-xl text-white font-display font-black text-xl flex items-center justify-center">
                     88
@@ -200,14 +199,26 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-2.5">
-                <div class="px-3.5 py-1.5 rounded-lg bg-[#091c45] border border-amber-400/50 text-xs sm:text-sm font-bold text-slate-100">
+            <nav class="flex flex-wrap items-center gap-2" aria-label="Menu utama">
+                <a href="https://click-lynk.com/LIVECHAT_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
+                    class="cb-btn-livechat px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold">
+                    Live Chat
+                </a>
+                <a href="https://click-lynk.com/TELEGRAM_OFFCIAL_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
+                    class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 border border-sky-300/50 text-white text-xs sm:text-sm font-bold">
+                    Telegram
+                </a>
+                <a href="https://click-lynk.com/CLICKBET88_WL" target="_blank" rel="noopener noreferrer"
+                    class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#051129] text-xs sm:text-sm font-extrabold">
+                    Login
+                </a>
+                <div class="px-3 py-1.5 rounded-lg bg-[#091c45] border border-amber-400/50 text-xs sm:text-sm font-bold text-slate-100">
                     Tiket: <span id="spinCountDisplay" class="text-amber-300 font-black">-</span>
                 </div>
                 <button id="soundToggleBtn" type="button" onclick="toggleSound()" class="px-3 py-1.5 rounded-lg bg-[#091c45] hover:bg-[#102c66] border border-slate-400/40 text-xs sm:text-sm font-bold cursor-pointer">
                     <span id="soundIcon">Suara: ON</span>
                 </button>
-            </div>
+            </nav>
         </div>
     </header>
 
@@ -226,7 +237,7 @@
                 SPIN HOKI NATARU - CLICKBET88
             </h1>
             <p class="text-xs sm:text-sm text-slate-200 mt-1.5 max-w-2xl mx-auto">
-                Verifikasi User ID member, putar 7 kolom payline, lalu klik <span class="text-amber-300 font-bold">KLAIM</span> pada jendela hasil untuk menerbitkan kode voucher bonus (maks <span class="text-amber-300 font-bold">IDR 15,000</span>).
+                Verifikasi User ID member, putar 7 kolom payline dengan kesempatan hadiah hingga <span class="text-amber-300 font-bold">IDR 10,000,000</span>, lalu klik <span class="text-amber-300 font-bold">KLAIM</span> pada jendela hasil untuk menerbitkan kode voucher bonus.
             </p>
         </div>
 
@@ -286,16 +297,10 @@
                 Masukkan User ID lalu klik <span class="text-amber-300 font-extrabold">Cek Tiket</span> untuk membuka tombol spin.
             </div>
 
-            <div class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                <button id="spinButton" type="button" onclick="startLuckySpin()" disabled
-                    class="cb-btn-primary sm:col-span-8 py-3.5 px-6 rounded-xl font-extrabold text-base sm:text-lg uppercase tracking-wider cursor-pointer">
-                    <span id="spinBtnText">SPIN SEKARANG</span>
-                </button>
-                <a href="https://click-lynk.com/LIVECHAT_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
-                    class="cb-btn-livechat sm:col-span-4 py-3.5 px-4 rounded-xl font-extrabold text-sm sm:text-base uppercase tracking-wider flex items-center justify-center">
-                    Live Chat
-                </a>
-            </div>
+            <button id="spinButton" type="button" onclick="startLuckySpin()" disabled
+                class="cb-btn-primary w-full mt-4 py-3.5 px-6 rounded-xl font-extrabold text-base sm:text-lg uppercase tracking-wider cursor-pointer">
+                <span id="spinBtnText">SPIN SEKARANG</span>
+            </button>
         </section>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
@@ -307,30 +312,20 @@
             </section>
 
             <section class="rounded-xl bg-[#051029]/95 border border-amber-400/40 p-4">
-                <h2 class="font-extrabold text-xs sm:text-sm text-amber-300 uppercase tracking-wide mb-2.5">Pool Nominal Bonus</h2>
-                <div class="grid grid-cols-3 gap-2 text-xs font-digital">
-                    <div class="rounded-lg bg-[#0b2152] border border-amber-400/60 p-2 text-center font-bold text-amber-300">5,125</div>
-                    <div class="rounded-lg bg-[#071533] border border-slate-600/50 p-2 text-center text-emerald-300">7,365</div>
-                    <div class="rounded-lg bg-[#071533] border border-slate-600/50 p-2 text-center text-emerald-300">8,010</div>
-                    <div class="rounded-lg bg-[#071533] border border-slate-600/50 p-2 text-center text-emerald-300">8,546</div>
-                    <div class="rounded-lg bg-[#071533] border border-slate-600/50 p-2 text-center text-emerald-300">8,986</div>
-                    <div class="rounded-lg bg-[#071533] border border-amber-400/60 p-2 text-center font-bold text-amber-300">10,240</div>
-                    <div class="rounded-lg bg-[#071533] border border-slate-600/50 p-2 text-center text-emerald-300">12,875</div>
-                    <div class="rounded-lg bg-[#071533] border border-slate-600/50 p-2 text-center text-emerald-300">14,620</div>
-                    <div class="rounded-lg bg-[#071533] border border-amber-400/60 p-2 text-center font-bold text-amber-300">15,000</div>
-                </div>
+                <h2 class="font-extrabold text-xs sm:text-sm text-amber-300 uppercase tracking-wide mb-2.5">T&amp;C Singkat</h2>
+                <ul class="space-y-2 text-xs text-slate-300 leading-relaxed list-disc pl-4">
+                    <li>1 tiket = 1 spin &amp; 1 kode voucher.</li>
+                    <li>Wajib klik <span class="text-amber-300 font-semibold">KLAIM</span> di pop-up untuk kirim ke admin.</li>
+                    <li>Saldo masuk otomatis setelah verifikasi; tunggu beberapa saat.</li>
+                    <li>Keputusan <span class="text-amber-300 font-semibold">CLICKBET88</span> final.</li>
+                </ul>
             </section>
         </div>
     </main>
 
     <footer class="relative z-20 border-t border-slate-700/60 bg-[#020713] py-4 px-4 text-center text-xs text-slate-300">
-        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <div>© 2026 <span class="cb-logo-red font-bold">CLICK</span><span class="text-white font-bold">BET</span><span class="cb-logo-red font-bold">88</span> — Event Natal &amp; Tahun Baru</div>
-            <div class="flex items-center gap-3">
-                <a href="https://click-lynk.com/LIVECHAT_CLICKBET88WL" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline font-bold">Live Chat Official</a>
-                <span>•</span>
-                <a href="https://click-lynk.com/TELEGRAM_OFFICIAL_CLICKBET88" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline font-bold">Telegram Official</a>
-            </div>
+        <div class="max-w-4xl mx-auto">
+            © 2026 <span class="cb-logo-red font-bold">CLICK</span><span class="text-white font-bold">BET</span><span class="cb-logo-red font-bold">88</span> — Event Natal &amp; Tahun Baru
         </div>
     </footer>
 
@@ -350,17 +345,12 @@
                 <button type="button" onclick="copyVoucherCode()" class="px-3 py-2 rounded-lg bg-amber-400 text-[#051129] font-extrabold text-xs cursor-pointer">SALIN</button>
             </div>
             <div id="copyFeedback" class="text-xs font-bold text-emerald-300 h-4 mb-2"></div>
-            <div id="syncFeedback" class="text-xs font-semibold text-amber-200 mb-3">Klik KLAIM untuk mencatat bonus dan mengirim notifikasi.</div>
+            <div id="syncFeedback" class="text-xs font-semibold text-amber-200 mb-3">Silakan klik KLAIM untuk memproses bonus Anda.</div>
 
             <button id="claimConfirmBtn" type="button" onclick="confirmClaimBonus()"
                 class="cb-btn-primary w-full py-3 rounded-xl font-extrabold text-sm uppercase tracking-wider cursor-pointer mb-2.5">
                 KLAIM
             </button>
-
-            <div class="grid grid-cols-2 gap-2.5 mb-2.5">
-                <a href="https://click-lynk.com/LIVECHAT_CLICKBET88WL" target="_blank" rel="noopener noreferrer" class="cb-btn-livechat py-2.5 px-3 rounded-lg font-extrabold text-xs">Live Chat</a>
-                <a href="https://click-lynk.com/TELEGRAM_OFFICIAL_CLICKBET88" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center">Telegram Official</a>
-            </div>
             <button type="button" onclick="closeWinModal()" class="w-full py-2 rounded-lg bg-[#0d265c] text-xs font-bold text-slate-200 cursor-pointer">Tutup</button>
         </div>
     </div>
@@ -388,23 +378,34 @@
             makePrize(12875), makePrize(14620), makePrize(15000)
         ];
 
-        // Generator teks berjalan (gimmick nominal besar acak)
-        const TICKER_PREFIXES = ['ri', 'dn', 'ak', 'mh', 'vw', 'sl', 'fd', 'yn', 'rz', 'dm', 'al', 'tg'];
-        const TICKER_BIG_AMOUNTS = [
-            'IDR 12,875,000', 'IDR 15,000,000', 'IDR 18,500,000',
-            'IDR 22,400,000', 'IDR 25,000,000', 'IDR 30,800,000',
-            'IDR 38,250,000', 'IDR 45,000,000', 'IDR 50,000,000'
-        ];
+        const TICKER_PREFIXES = ['ri', 'dn', 'ak', 'mh', 'vw', 'sl', 'fd', 'yn', 'rz', 'dm', 'al', 'tg', 'nv', 'cb'];
 
-        function buildRandomTickerItems(count = 14) {
+        function randomBigAmount() {
+            if (Math.random() < 0.72) {
+                const value = 8000000 + Math.floor(Math.random() * 201) * 10000;
+                return `IDR ${value.toLocaleString('en-US')}`;
+            }
+            const tenThousands = (50 + Math.floor(Math.random() * 46)) * 1000;
+            return `IDR ${tenThousands.toLocaleString('en-US')}`;
+        }
+
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function buildRandomTickerItems(count = 18) {
             const list = [];
             for (let i = 0; i < count; i++) {
                 const prefix = TICKER_PREFIXES[Math.floor(Math.random() * TICKER_PREFIXES.length)];
                 const suffix = String(Math.floor(10 + Math.random() * 89));
-                const amount = TICKER_BIG_AMOUNTS[Math.floor(Math.random() * TICKER_BIG_AMOUNTS.length)];
-                list.push({ user: `${prefix}***${suffix}`, prize: amount });
+                list.push({ user: `${prefix}***${suffix}`, prize: randomBigAmount() });
             }
-            return list;
+            return shuffleArray(list);
         }
 
         let verifiedUserId = '';
@@ -428,8 +429,8 @@
 
         function renderTicker() {
             const track = document.getElementById('tickerTrack');
-            const items = buildRandomTickerItems(14);
-            const html = [...items, ...items].map((w) =>
+            const items = buildRandomTickerItems(18);
+            track.innerHTML = [...items, ...items].map((w) =>
                 `<div class="flex items-center gap-1.5 text-slate-200">
                     <span class="px-1.5 py-0.5 rounded bg-red-600/85 text-white text-[10px] font-extrabold uppercase">Nataru</span>
                     <span class="font-digital text-amber-300 font-bold">${w.user}</span>
@@ -437,7 +438,6 @@
                     <span class="font-digital text-emerald-300 font-bold">${w.prize}</span>
                 </div>`
             ).join('');
-            track.innerHTML = html;
         }
 
         function renderBulbs() {
@@ -735,13 +735,7 @@
             const claimBtn = document.getElementById('claimConfirmBtn');
             claimBtn.disabled = false;
             claimBtn.textContent = 'KLAIM';
-
-            const alreadySynced = pendingClaim && pendingClaim.serverData && pendingClaim.serverData.ok;
-            document.getElementById('syncFeedback').textContent = alreadySynced
-                ? (pendingClaim.serverData.lark_sent
-                    ? 'Bonus tercatat & notifikasi terkirim. Klik KLAIM untuk konfirmasi.'
-                    : 'Bonus tercatat. Klik KLAIM untuk konfirmasi.')
-                : 'Klik KLAIM untuk mencatat bonus dan mengirim notifikasi.';
+            document.getElementById('syncFeedback').textContent = 'Silakan klik KLAIM untuk memproses bonus Anda.';
 
             const modal = document.getElementById('winModal');
             modal.classList.remove('hidden');
@@ -778,9 +772,8 @@
             });
 
             document.getElementById('claimStateBadge').textContent = 'Terklaim';
-            document.getElementById('syncFeedback').textContent = result && result.lark_sent
-                ? 'Klaim berhasil & notifikasi Lark terkirim.'
-                : 'Klaim berhasil dicatat.';
+            document.getElementById('syncFeedback').textContent =
+                'Notifikasi berhasil dikirim ke admin, mohon ditunggu beberapa saat — saldo akan otomatis masuk ke dalam akun Anda.';
             claimBtn.textContent = 'TERKLAIM';
             isClaiming = false;
         }
@@ -804,6 +797,7 @@
         }
 
         renderTicker();
+        setInterval(renderTicker, 24000);
         renderBulbs();
         initSnowfall();
         initReels();
