@@ -68,26 +68,75 @@
         .cb-btn-primary:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #78350f; }
         .cb-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-        .nav-livechat {
-            background: linear-gradient(180deg, #ff3b4c 0%, #b90e1d 100%);
+        /* Tombol transparan (glass) */
+        .cb-btn-glass {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+        }
+        .cb-btn-glass:hover {
+            transform: translateY(-1px);
+        }
+
+        .glass-history {
+            color: #fde68a;
+            border: 1.5px solid rgba(245, 194, 66, 0.65);
+        }
+        .glass-history:hover {
+            background: rgba(245, 194, 66, 0.14);
+            border-color: rgba(254, 240, 138, 0.95);
+        }
+
+        .glass-login {
+            color: #fef08a;
+            border: 1.5px solid rgba(250, 204, 21, 0.55);
+        }
+        .glass-login:hover {
+            background: rgba(250, 204, 21, 0.14);
+            border-color: rgba(254, 249, 195, 0.95);
+        }
+
+        .glass-livechat {
+            color: #fecaca;
+            border: 1.5px solid rgba(255, 59, 76, 0.72);
+        }
+        .glass-livechat:hover {
+            background: rgba(225, 29, 46, 0.22);
+            border-color: #fda4af;
             color: #ffffff;
-            border: 1.5px solid #fecaca;
-            box-shadow: 0 0 12px rgba(255, 42, 60, 0.45);
+        }
+
+        .glass-telegram {
+            color: #bae6fd;
+            border: 1.5px solid rgba(56, 189, 248, 0.72);
+        }
+        .glass-telegram:hover {
+            background: rgba(2, 132, 199, 0.24);
+            border-color: #7dd3fc;
+            color: #ffffff;
+        }
+
+        .nav-livechat {
+            background: rgba(185, 14, 29, 0.28);
+            color: #fecaca;
+            border: 1px solid rgba(254, 202, 202, 0.7);
+            backdrop-filter: blur(6px);
         }
         .nav-telegram {
-            background: linear-gradient(180deg, #22b8ff 0%, #0284c7 100%);
-            color: #ffffff;
-            border: 1.5px solid #bae6fd;
-            box-shadow: 0 0 12px rgba(14, 165, 233, 0.45);
+            background: rgba(2, 132, 199, 0.28);
+            color: #bae6fd;
+            border: 1px solid rgba(186, 230, 253, 0.7);
+            backdrop-filter: blur(6px);
         }
         .nav-login {
-            background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
-            color: #051129;
-            border: 1.5px solid #fef9c3;
-            box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+            background: rgba(234, 179, 8, 0.22);
+            color: #fef08a;
+            border: 1px solid rgba(254, 249, 195, 0.75);
+            backdrop-filter: blur(6px);
         }
         .nav-livechat:hover, .nav-telegram:hover, .nav-login:hover {
-            filter: brightness(1.1);
+            filter: brightness(1.15);
             transform: translateY(-1px);
         }
 
@@ -211,16 +260,16 @@
 
             <nav class="flex flex-wrap items-center gap-2" aria-label="Menu utama">
                 <a href="https://click-lynk.com/LIVECHAT_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
-                    class="nav-livechat px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition">
-                    Live Chat
+                    class="nav-livechat px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">
+                    Livechat
                 </a>
                 <a href="https://click-lynk.com/TELEGRAM_OFFCIAL_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
-                    class="nav-telegram px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition">
+                    class="nav-telegram px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">
                     Telegram
                 </a>
                 <a href="https://click-lynk.com/CLICKBET88_WL" target="_blank" rel="noopener noreferrer"
-                    class="nav-login px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition">
-                    Login
+                    class="nav-login px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">
+                    Link Login
                 </a>
                 <div class="px-3 py-1.5 rounded-lg bg-[#091c45] border border-amber-400/60 text-xs sm:text-sm font-bold text-slate-100">
                     Tiket: <span id="spinCountDisplay" class="text-amber-300 font-black">-</span>
@@ -314,20 +363,20 @@
                     <span id="spinBtnText">SPIN SEKARANG</span>
                 </button>
                 <button id="historyBtn" type="button" onclick="openHistoryModal()"
-                    class="w-full py-3 px-5 rounded-xl bg-[#0b2152] hover:bg-[#13337a] border border-amber-400/75 text-amber-300 font-extrabold text-sm sm:text-base uppercase tracking-wider text-center cursor-pointer transition">
-                    RIWAYAT HADIAH
+                    class="cb-btn-glass glass-history w-full py-3 px-5 rounded-xl font-bold text-sm sm:text-base tracking-wide text-center cursor-pointer">
+                    Riwayat bonus
                 </button>
                 <a href="https://click-lynk.com/CLICKBET88_WL" target="_blank" rel="noopener noreferrer"
-                    class="nav-login w-full py-3 px-5 rounded-xl font-extrabold text-sm sm:text-base uppercase tracking-wider text-center transition">
-                    LINK LOGIN
+                    class="cb-btn-glass glass-login w-full py-3 px-5 rounded-xl font-bold text-sm sm:text-base tracking-wide text-center">
+                    Link Login
                 </a>
                 <a href="https://click-lynk.com/LIVECHAT_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
-                    class="nav-livechat w-full py-3 px-5 rounded-xl font-extrabold text-sm sm:text-base uppercase tracking-wider text-center transition">
-                    LIVECHAT
+                    class="cb-btn-glass glass-livechat w-full py-3 px-5 rounded-xl font-bold text-sm sm:text-base tracking-wide text-center">
+                    Livechat
                 </a>
                 <a href="https://click-lynk.com/TELEGRAM_OFFCIAL_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
-                    class="nav-telegram w-full py-3 px-5 rounded-xl font-extrabold text-sm sm:text-base uppercase tracking-wider text-center transition">
-                    TELEGRAM
+                    class="cb-btn-glass glass-telegram w-full py-3 px-5 rounded-xl font-bold text-sm sm:text-base tracking-wide text-center">
+                    Telegram
                 </a>
             </div>
         </section>
@@ -354,7 +403,7 @@
             <div class="flex items-center justify-between gap-3 mb-4">
                 <div>
                     <div class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-300">CLICKBET88</div>
-                    <h3 class="font-extrabold text-xl text-amber-300">RIWAYAT HADIAH</h3>
+                    <h3 class="font-extrabold text-xl text-amber-300">Riwayat bonus</h3>
                 </div>
                 <button type="button" onclick="closeHistoryModal()"
                     class="px-3 py-1.5 rounded-lg bg-[#0d265c] hover:bg-[#163882] border border-amber-400/50 text-xs font-bold text-slate-100 cursor-pointer">
@@ -364,7 +413,7 @@
 
             <ul id="sessionHistoryList" class="space-y-2 text-xs text-slate-300 max-h-72 overflow-y-auto pr-1">
                 <li class="rounded-lg bg-[#030917] px-3 py-2.5 border border-slate-700/60 text-slate-400 text-center">
-                    Belum ada riwayat hadiah pada sesi ini.
+                    Belum ada riwayat bonus pada sesi ini.
                 </li>
             </ul>
 
@@ -409,20 +458,27 @@
         };
 
         const REEL_COUNT = 7;
+        const MIN_PRIZE = 5000;
         const MAX_PRIZE = 15000;
         const REEL_DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
         function makePrize(value) {
-            const capped = Math.min(MAX_PRIZE, Math.max(5000, Number(value) || 5125));
+            const capped = Math.min(MAX_PRIZE, Math.max(MIN_PRIZE, Number(value) || MIN_PRIZE));
             const digits = String(capped).padStart(REEL_COUNT, '0').split('');
             return { value: capped, formatted: `IDR ${capped.toLocaleString('en-US')}`, digits };
         }
 
-        const BONUS_POOL = [
-            makePrize(5125), makePrize(7365), makePrize(8010),
-            makePrize(8546), makePrize(8986), makePrize(10240),
-            makePrize(12875), makePrize(14620), makePrize(15000)
-        ];
+        let lastPrizeValue = 0;
+        function generateRandomPrize() {
+            let chosen = MIN_PRIZE;
+            let attempts = 0;
+            do {
+                chosen = Math.floor(MIN_PRIZE + Math.random() * (MAX_PRIZE - MIN_PRIZE + 1));
+                attempts++;
+            } while (chosen === lastPrizeValue && attempts < 10);
+            lastPrizeValue = chosen;
+            return makePrize(chosen);
+        }
 
         const TICKER_PREFIXES = ['ri', 'dn', 'ak', 'mh', 'vw', 'sl', 'fd', 'yn', 'rz', 'dm', 'al', 'tg', 'nv', 'cb'];
 
@@ -560,7 +616,7 @@
         }
 
         function initReels() {
-            BONUS_POOL[5].digits.forEach((d, i) => renderReelColumn(i, d));
+            makePrize(10240).digits.forEach((d, i) => renderReelColumn(i, d));
         }
 
         async function ensureAudio() {
@@ -695,7 +751,7 @@
             if (!sessionHistory.length) {
                 list.innerHTML = `
                     <li class="rounded-lg bg-[#030917] px-3 py-2.5 border border-slate-700/60 text-slate-400 text-center">
-                        Belum ada riwayat hadiah pada sesi ini.
+                        Belum ada riwayat bonus pada sesi ini.
                     </li>`;
                 return;
             }
@@ -741,7 +797,7 @@
 
             const intervals = [];
             const voucher = `CB88-${Math.floor(1000 + Math.random() * 9000)}`;
-            const localPrize = BONUS_POOL[Math.floor(Math.random() * BONUS_POOL.length)];
+            const localPrize = generateRandomPrize();
 
             try {
                 await ensureAudio();
