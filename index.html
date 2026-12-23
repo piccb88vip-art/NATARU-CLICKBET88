@@ -32,6 +32,14 @@
 
         .font-digital { font-family: 'Orbitron', sans-serif; }
 
+        .cb-logo-88 {
+            color: #ff2a3c;
+            font-weight: 900;
+            font-size: 2rem;
+            line-height: 1;
+            text-shadow: 0 0 12px rgba(255, 42, 60, 0.35);
+        }
+
         .cb-logo-red {
             color: var(--cb-red-bright);
             text-shadow: 0 0 12px rgba(255, 42, 60, 0.45);
@@ -40,12 +48,6 @@
         .cb-title-gold {
             color: #ffe680;
             text-shadow: 0 3px 0 #78350f, 0 10px 24px rgba(0, 0, 0, 0.92);
-        }
-
-        .cb-badge-red {
-            background: linear-gradient(180deg, #ff3344 0%, #b90e1d 100%);
-            border: 1.5px solid rgba(255, 210, 214, 0.85);
-            box-shadow: 0 0 16px rgba(225, 29, 46, 0.55);
         }
 
         .cb-cabinet {
@@ -68,16 +70,13 @@
         .cb-btn-primary:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #78350f; }
         .cb-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-        /* Tombol transparan (glass) */
         .cb-btn-glass {
             background: rgba(255, 255, 255, 0.06);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
         }
-        .cb-btn-glass:hover {
-            transform: translateY(-1px);
-        }
+        .cb-btn-glass:hover { transform: translateY(-1px); }
 
         .glass-history {
             color: #fde68a;
@@ -115,29 +114,6 @@
             background: rgba(2, 132, 199, 0.24);
             border-color: #7dd3fc;
             color: #ffffff;
-        }
-
-        .nav-livechat {
-            background: rgba(185, 14, 29, 0.28);
-            color: #fecaca;
-            border: 1px solid rgba(254, 202, 202, 0.7);
-            backdrop-filter: blur(6px);
-        }
-        .nav-telegram {
-            background: rgba(2, 132, 199, 0.28);
-            color: #bae6fd;
-            border: 1px solid rgba(186, 230, 253, 0.7);
-            backdrop-filter: blur(6px);
-        }
-        .nav-login {
-            background: rgba(234, 179, 8, 0.22);
-            color: #fef08a;
-            border: 1px solid rgba(254, 249, 195, 0.75);
-            backdrop-filter: blur(6px);
-        }
-        .nav-livechat:hover, .nav-telegram:hover, .nav-login:hover {
-            filter: brightness(1.15);
-            transform: translateY(-1px);
         }
 
         .garland-row {
@@ -243,11 +219,9 @@
     <canvas id="fxCanvas" class="overlay-canvas z-30"></canvas>
 
     <header class="relative z-20 border-b border-amber-400/50 bg-[#030917]/95 backdrop-blur-md">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div class="cb-badge-red w-10 h-10 rounded-xl cb-logo-red font-extrabold text-lg flex items-center justify-center">
-                    88
-                </div>
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="cb-logo-88">88</span>
                 <div>
                     <div class="font-extrabold text-lg sm:text-xl leading-none tracking-wide cb-logo-red">
                         CLICKBET88
@@ -258,27 +232,13 @@
                 </div>
             </div>
 
-            <nav class="flex flex-wrap items-center gap-2" aria-label="Menu utama">
-                <a href="https://click-lynk.com/LIVECHAT_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
-                    class="nav-livechat px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">
-                    Livechat
-                </a>
-                <a href="https://click-lynk.com/TELEGRAM_OFFCIAL_CLICKBET88WL" target="_blank" rel="noopener noreferrer"
-                    class="nav-telegram px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">
-                    Telegram
-                </a>
-                <a href="https://click-lynk.com/CLICKBET88_WL" target="_blank" rel="noopener noreferrer"
-                    class="nav-login px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">
-                    Link Login
-                </a>
-                <div class="px-3 py-1.5 rounded-lg bg-[#091c45] border border-amber-400/60 text-xs sm:text-sm font-bold text-slate-100">
-                    Tiket: <span id="spinCountDisplay" class="text-amber-300 font-black">-</span>
-                </div>
+            <div class="flex items-center gap-2">
+                <span id="spinCountDisplay" class="hidden">-</span>
                 <button id="soundToggleBtn" type="button" onclick="toggleSound()"
-                    class="px-3 py-1.5 rounded-lg bg-[#091c45] hover:bg-[#102c66] border border-slate-300/50 text-xs sm:text-sm font-bold cursor-pointer">
+                    class="px-3.5 py-1.5 rounded-lg bg-[#091c45] hover:bg-[#102c66] border border-slate-300/50 text-xs sm:text-sm font-bold cursor-pointer">
                     <span id="soundIcon">Suara: ON</span>
                 </button>
-            </nav>
+            </div>
         </div>
     </header>
 
